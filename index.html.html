@@ -1,0 +1,3180 @@
+<!DOCTYPE html>
+<html lang="th" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เจาะลึก 1 อุปกรณ์รอบตัว: AURA-GUARD W7-PRO เราเตอร์ Wi-Fi 7 & เกตเวย์ความปลอดภัย 3D</title>
+
+  <!-- Google Fonts: IBM Plex Sans Thai & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Thai"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#060911',
+              panel: '#0c1220',
+              card: '#11192c',
+              border: '#1e2d4a',
+              cyan: '#00e5ff',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              rose: '#f43f5e',
+              violet: '#8b5cf6'
+            }
+          },
+          boxShadow: {
+            'neon-cyan': '0 0 20px rgba(0, 229, 255, 0.25)',
+            'neon-rose': '0 0 20px rgba(244, 63, 94, 0.3)',
+            'neon-emerald': '0 0 20px rgba(16, 185, 129, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js & OrbitControls (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #060911;
+      color: #e2e8f0;
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060911;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2d4a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+
+    /* Technical Blueprint Grid Background */
+    .cyber-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Glass Panel */
+    .glass-panel {
+      background: rgba(12, 18, 32, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(30, 45, 74, 0.9);
+    }
+
+    /* Floating 3D Hotspot Markers */
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.25s ease, transform 0.2s ease;
+      z-index: 20;
+      pointer-events: auto;
+    }
+    .hotspot-pin:hover {
+      transform: translate(-50%, -50%) scale(1.12);
+      z-index: 30;
+    }
+    .hotspot-pulse {
+      animation: pulseRing 2.2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    /* Terminal blinking cursor */
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Cover transition */
+    #cover-page {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    #cover-page.cover-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[#060911] text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- ===================================================================== -->
+  <!-- 1. FULL-SCREEN EXECUTIVE COVER PAGE (#cover-page)                     -->
+  <!-- ===================================================================== -->
+  <section id="cover-page" class="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#050810]">
+    <!-- Animated Network Canvas Background -->
+    <canvas id="cover-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+    <div class="fixed inset-0 bg-gradient-to-b from-[#050810]/70 via-[#050810]/55 to-[#050810]/95 pointer-events-none"></div>
+
+    <!-- Top Executive Bar -->
+    <header class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center shadow-neon-cyan">
+          <i data-lucide="shield-check" class="w-5 h-5 text-cyan-400"></i>
+        </div>
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-400 block">HARDWARE SECURITY DIGITAL TWIN</span>
+          <span class="text-sm font-semibold text-white tracking-wide">AURA-GUARD W7-PRO</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-mono bg-slate-900/80 border border-slate-800 px-3.5 py-2 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-slate-300">SINGLE-DEVICE DEEP DIVE // EDITION 2026</span>
+      </div>
+    </header>
+
+    <!-- Center Hero Content -->
+    <main class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 my-auto py-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-medium mb-6">
+        <i data-lucide="cpu" class="w-4 h-4"></i>
+        <span>เจาะลึกสถาปัตยกรรมฮาร์ดแวร์ & ความปลอดภัยไซเบอร์เพียง 1 อุปกรณ์รอบตัว</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight max-w-4xl">
+        เจาะลึก 1 อุปกรณ์รอบตัว: <br class="hidden sm:block" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-emerald-400">
+          เราเตอร์ Wi-Fi 7 & เกตเวย์ความปลอดภัยอัจฉริยะ
+        </span>
+      </h1>
+
+      <p class="mt-4 sm:mt-6 text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed">
+        สำรวจโครงสร้างภายในแบบ 3 มิติของ <strong class="text-white font-semibold">AURA-GUARD W7-PRO</strong> 
+        เกตเวย์ด่านหน้าของบ้านและสำนักงานยุคใหม่ ที่ผสาน <span class="text-cyan-300">Wi-Fi 7 Tri-Band MLO</span>, 
+        ชิปประมวลผลความปลอดภัย <span class="text-emerald-300">Hardware IPS/Crypto NPU</span>, 
+        <span class="text-amber-300">Dual M.2 NVMe RAID 1 NAS</span> ในตัว และสวิตช์ตัดการเชื่อมต่อ <span class="text-rose-400">Hardware VPN Kill-Switch</span>
+      </p>
+
+      <!-- 4 Highlight Spec Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        <div class="glass-panel rounded-2xl p-4 border-cyan-500/25 hover:border-cyan-400/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="p-2 rounded-lg bg-cyan-500/15 text-cyan-400"><i data-lucide="wifi" class="w-5 h-5"></i></span>
+            <span class="text-[11px] font-mono text-cyan-400 bg-cyan-950/60 px-2 py-0.5 rounded">BE19000 MLO</span>
+          </div>
+          <h3 class="text-white font-semibold text-base">Wi-Fi 7 Tri-Band 320MHz</h3>
+          <p class="text-xs text-slate-400 mt-1">เสาอากาศ High-Gain 6 เสา รองรับ Multi-Link Operation รวมคลื่น 5GHz + 6GHz ความหน่วงต่ำพิเศษ</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 border-emerald-500/25 hover:border-emerald-400/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="p-2 rounded-lg bg-emerald-500/15 text-emerald-400"><i data-lucide="shield-alert" class="w-5 h-5"></i></span>
+            <span class="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded">10G IPS NPU</span>
+          </div>
+          <h3 class="text-white font-semibold text-base">Quad-Core + Crypto NPU</h3>
+          <p class="text-xs text-slate-400 mt-1">ชิปเร่งความเร็ว AES-256-GCM / WireGuard และตรวจจับแพ็กเก็ตอันตราย IPS ที่ความเร็วระดับ 10Gbps</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 border-amber-500/25 hover:border-amber-400/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="p-2 rounded-lg bg-amber-500/15 text-amber-400"><i data-lucide="hard-drive" class="w-5 h-5"></i></span>
+            <span class="text-[11px] font-mono text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded">RAID 1 NAS</span>
+          </div>
+          <h3 class="text-white font-semibold text-base">Dual M.2 NVMe SSD ในตัว</h3>
+          <p class="text-xs text-slate-400 mt-1">สล็อต M.2 2280 PCIe Gen4 คู่ สำรองข้อมูลส่วนตัวแบบเข้ารหัส Zero-Knowledge Mirroring ภายในเครื่อง</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 border-rose-500/25 hover:border-rose-400/60 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="p-2 rounded-lg bg-rose-500/15 text-rose-400"><i data-lucide="toggle-left" class="w-5 h-5"></i></span>
+            <span class="text-[11px] font-mono text-rose-400 bg-rose-950/60 px-2 py-0.5 rounded">AIR-GAP HW</span>
+          </div>
+          <h3 class="text-white font-semibold text-base">ปุ่ม VPN Kill-Switch จริง</h3>
+          <p class="text-xs text-slate-400 mt-1">วงจรตัดทราฟฟิกออกเน็ตทันทีระดับฮาร์ดแวร์หากอุโมงค์ VPN หลุด ป้องกัน IP จริงรั่วไหล 100%</p>
+        </div>
+      </div>
+
+      <!-- Primary Call to Action Buttons -->
+      <div class="mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
+        <button id="enter-lab-btn" onclick="enterHardwareLab('twin')" class="group inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 text-slate-950 font-bold text-base shadow-neon-cyan transition-all transform hover:-translate-y-0.5 cursor-pointer">
+          <i data-lucide="box" class="w-5 h-5 transition-transform group-hover:rotate-12"></i>
+          <span>เข้าสู่ห้องปฏิบัติการ 3D Hardware Twin</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 transition-transform group-hover:translate-x-1"></i>
+        </button>
+
+        <button onclick="enterHardwareLab('packet')" class="inline-flex items-center gap-2.5 px-5 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm sm:text-base transition cursor-pointer">
+          <i data-lucide="activity" class="w-5 h-5 text-emerald-400"></i>
+          <span>จำลองการไหลของข้อมูล 3D (Packet Flow)</span>
+        </button>
+
+        <button onclick="enterHardwareLab('storage')" class="inline-flex items-center gap-2.5 px-5 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm sm:text-base transition cursor-pointer">
+          <i data-lucide="database" class="w-5 h-5 text-amber-400"></i>
+          <span>ทดลอง Dual NVMe RAID 1 & CLI</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Technical Strip -->
+    <footer class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 pb-6 pt-4 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400 font-mono">
+      <div>MODEL: AURA-GUARD W7-PRO (REV 4.2) // 12-LAYER GOLD-IMMERSION PCB</div>
+      <div class="flex items-center gap-4">
+        <span>8 INTERACTIVE 3D MODULES</span>
+        <span>•</span>
+        <span>4 PACKET TELEMETRY SCENARIOS</span>
+        <span>•</span>
+        <span>LIVE ROUTER CLI</span>
+      </div>
+    </footer>
+  </section>
+
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN INTERACTIVE WORKSPACE                                         -->
+  <!-- ===================================================================== -->
+  <div id="main-workspace" class="min-h-screen flex flex-col cyber-grid">
+
+    <!-- Sticky Top Navigation Header -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/90">
+      <div class="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <!-- Brand & Reopen Cover -->
+        <div class="flex items-center gap-3">
+          <button onclick="showCoverPage()" title="กลับไปหน้าปกหลัก" class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium transition cursor-pointer">
+            <i data-lucide="layout-template" class="w-4 h-4 text-cyan-400"></i>
+            <span class="hidden sm:inline">หน้าปก</span>
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center">
+              <i data-lucide="router" class="w-4 h-4 text-cyan-400"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-white text-sm sm:text-base tracking-tight">AURA-GUARD W7-PRO</span>
+                <span class="hidden md:inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">3D DIGITAL TWIN</span>
+              </div>
+              <p class="text-[11px] text-slate-400 hidden sm:block">เราเตอร์ Wi-Fi 7 & เกตเวย์ความปลอดภัยพร้อม Dual M.2 NVMe NAS</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Navigation Pills -->
+        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-1">
+          <button onclick="scrollToSection('section-twin')" id="nav-btn-twin" class="nav-pill active px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 whitespace-nowrap transition cursor-pointer">
+            1. แบบจำลอง 3D ฮาร์ดแวร์
+          </button>
+          <button onclick="scrollToSection('section-packet')" id="nav-btn-packet" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:bg-slate-800/80 border border-transparent whitespace-nowrap transition cursor-pointer">
+            2. จำลองการไหลข้อมูล 4 สถานการณ์
+          </button>
+          <button onclick="scrollToSection('section-security-storage')" id="nav-btn-storage" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:bg-slate-800/80 border border-transparent whitespace-nowrap transition cursor-pointer">
+            3. ความปลอดภัย & Dual NVMe RAID 1
+          </button>
+          <button onclick="scrollToSection('section-cli')" id="nav-btn-cli" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:bg-slate-800/80 border border-transparent whitespace-nowrap transition cursor-pointer">
+            4. Router CLI
+          </button>
+        </nav>
+
+        <!-- Global Kill-Switch Quick Indicator -->
+        <div class="hidden xl:flex items-center gap-3">
+          <button onclick="toggleKillSwitch()" id="header-ks-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono hover:bg-emerald-500/20 transition cursor-pointer">
+            <span id="header-ks-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="header-ks-text">VPN TUNNEL: ACTIVE</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1 & 2: INTERACTIVE 3D HARDWARE TWIN & PACKET FLOW VIEWPORT  -->
+    <!-- =================================================================== -->
+    <section id="section-twin" class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 pt-5 pb-8">
+      
+      <!-- Top Control Toolbar -->
+      <div class="glass-panel rounded-2xl p-3 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+        <!-- Assembly Structure Modes -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-mono text-slate-400 uppercase mr-1 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-cyan-400"></i> โครงสร้าง 3D:
+          </span>
+          <div class="inline-flex rounded-xl bg-slate-950/90 p-1 border border-slate-800">
+            <button onclick="setAssemblyMode('assembled')" id="asm-assembled" class="asm-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-cyan-500 text-slate-950 shadow transition cursor-pointer">
+              ประกอบปกติ
+            </button>
+            <button onclick="setAssemblyMode('open')" id="asm-open" class="asm-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer">
+              เปิดฝาบนดูไส้ใน
+            </button>
+            <button onclick="setAssemblyMode('exploded')" id="asm-exploded" class="asm-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer">
+              แยกชิ้นส่วนลอยตัว
+            </button>
+          </div>
+        </div>
+
+        <!-- Material / Shader Visualization Modes -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-mono text-slate-400 uppercase mr-1 flex items-center gap-1.5">
+            <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-400"></i> โหมดแสดงผล:
+          </span>
+          <div class="inline-flex rounded-xl bg-slate-950/90 p-1 border border-slate-800">
+            <button onclick="setMaterialMode('pbr')" id="mat-pbr" class="mat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 text-cyan-300 border border-cyan-500/40 transition cursor-pointer">
+              Studio Gloss PBR
+            </button>
+            <button onclick="setMaterialMode('xray')" id="mat-xray" class="mat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer">
+              X-Ray Blueprint
+            </button>
+            <button onclick="setMaterialMode('thermal')" id="mat-thermal" class="mat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer">
+              Thermal Heatmap
+            </button>
+          </div>
+        </div>
+
+        <!-- Utility Toggles -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleHotspots()" id="btn-toggle-pins" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span>ป้ายจุดชี้ 3D: เปิด</span>
+          </button>
+          <button onclick="resetCameraView()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span class="hidden sm:inline">รีเซ็ตมุมกล้อง</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main 3D Viewport + Inspector Split Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        
+        <!-- LEFT 8 COLS: Interactive 3D WebGL Viewport -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <div id="canvas-wrapper" class="relative w-full h-[460px] sm:h-[580px] rounded-2xl overflow-hidden border border-slate-800 bg-[#050811] shadow-2xl">
+            <!-- Three.js Canvas Container -->
+            <div id="three-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+            <!-- Floating 3D Hotspot Pins Container -->
+            <div id="hotspot-overlay" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+            <!-- Top-Left Viewport Telemetry HUD -->
+            <div class="absolute top-3 left-3 pointer-events-none flex flex-col gap-1.5">
+              <div class="px-3 py-1.5 rounded-xl bg-slate-950/85 border border-slate-800/90 backdrop-blur-md text-[11px] font-mono text-slate-300 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span>STUDIO PBR DIGITAL TWIN // AURA-GUARD W7-PRO</span>
+              </div>
+              <div id="thermal-legend" class="hidden px-3 py-2 rounded-xl bg-slate-950/90 border border-amber-500/40 backdrop-blur-md text-[11px] font-mono">
+                <div class="text-amber-300 font-semibold mb-1">THERMAL SENSOR MAP (°C)</div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-blue-400">34°C</span>
+                  <div class="w-28 h-2 rounded-full bg-gradient-to-r from-blue-500 via-emerald-400 via-amber-400 to-rose-600"></div>
+                  <span class="text-rose-400">74°C</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top-Right Quick Hardware Kill-Switch Widget inside Viewport -->
+            <div class="absolute top-3 right-3 z-20">
+              <button onclick="toggleKillSwitch()" id="viewport-ks-btn" class="px-3.5 py-2 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-emerald-500/40 backdrop-blur-md flex items-center gap-2.5 text-xs font-medium shadow-lg transition cursor-pointer">
+                <span id="viewport-ks-icon" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-neon-emerald"></span>
+                <div class="text-left">
+                  <div class="text-[10px] font-mono text-slate-400">HW VPN KILL-SWITCH</div>
+                  <div id="viewport-ks-label" class="text-emerald-300 font-semibold">ปกติ (VPN ทำงาน)</div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Bottom Camera Angle Presets & Interaction Hint -->
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800/80 text-[11px] text-slate-400 backdrop-blur-md">
+                🖱️ ลากเพื่อหมุน 360° • เลื่อนลูกกลิ้งเพื่อซูม • คลิกที่ชิ้นส่วนเพื่อดูสเปกเชิงลึก
+              </div>
+
+              <div class="flex items-center gap-1.5 pointer-events-auto">
+                <button onclick="focusCameraPreset('front')" class="px-2.5 py-1.5 rounded-lg bg-slate-950/85 hover:bg-slate-800 border border-slate-700 text-[11px] font-mono text-slate-300 transition cursor-pointer">ด้านหน้า OLED</button>
+                <button onclick="focusCameraPreset('top')" class="px-2.5 py-1.5 rounded-lg bg-slate-950/85 hover:bg-slate-800 border border-slate-700 text-[11px] font-mono text-slate-300 transition cursor-pointer">มุมบน PCB</button>
+                <button onclick="focusCameraPreset('rear')" class="px-2.5 py-1.5 rounded-lg bg-slate-950/85 hover:bg-slate-800 border border-slate-700 text-[11px] font-mono text-slate-300 transition cursor-pointer">พอร์ตหลัง 10G</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. INTERNAL 3D PACKET FLOW SIMULATOR BAR (#section-packet) -->
+          <div id="section-packet" class="glass-panel rounded-2xl p-4 sm:p-5 border-cyan-500/20">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400 font-mono text-xs">3D INTERNAL TELEMETRY</span>
+                  <h2 class="text-base sm:text-lg font-bold text-white">แบบจำลองการไหลของข้อมูลภายในตัวเราเตอร์ (4 สถานการณ์)</h2>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">เลือกสถานการณ์เพื่อดูเส้นทางแพ็กเก็ตข้อมูลวิ่งผ่านชิปและวงจรภายในแบบ 3 มิติเรียลไทม์ (ระบบจะเปิดฝาบนให้อัตโนมัติเพื่อเห็นเส้นทางชัดเจน)</p>
+              </div>
+              <div id="packet-live-badge" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
+                FLOW: WI-FI 7 MLO ACTIVE
+              </div>
+            </div>
+
+            <!-- 4 Scenario Selector Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
+              <button onclick="setPacketScenario('normal')" id="scen-normal" class="scen-btn text-left p-3 rounded-xl bg-cyan-500/15 border border-cyan-400/60 transition cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-mono font-bold text-cyan-300">01 // NORMAL MLO</span>
+                  <i data-lucide="wifi" class="w-4 h-4 text-cyan-400"></i>
+                </div>
+                <div class="text-sm font-semibold text-white">ใช้งานปกติ & Wi-Fi 7 MLO</div>
+                <div class="text-[11px] text-slate-300 mt-1">10G WAN → IPS NPU → เสา 6GHz+5GHz ความหน่วง 1.8ms</div>
+              </button>
+
+              <button onclick="setPacketScenario('ddos')" id="scen-ddos" class="scen-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 transition cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-mono font-bold text-rose-400">02 // IPS BLOCK</span>
+                  <i data-lucide="shield-x" class="w-4 h-4 text-rose-400"></i>
+                </div>
+                <div class="text-sm font-semibold text-white">ตรวจจับ & บล็อกภัยคุกคาม IPS</div>
+                <div class="text-[11px] text-slate-400 mt-1">สกัดกั้นแพ็กเก็ต DDoS/Malware ที่ชิป NPU ก่อนถึงเครือข่ายในบ้าน</div>
+              </button>
+
+              <button onclick="setPacketScenario('nas')" id="scen-nas" class="scen-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 transition cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-mono font-bold text-amber-400">03 // NVMe RAID 1</span>
+                  <i data-lucide="hard-drive-download" class="w-4 h-4 text-amber-400"></i>
+                </div>
+                <div class="text-sm font-semibold text-white">สำรองข้อมูลเข้ารหัสสู่ NVMe NAS</div>
+                <div class="text-[11px] text-slate-400 mt-1">เข้ารหัส AES-256 และเขียนลง M.2 SSD Slot A + Slot B พร้อมกัน</div>
+              </button>
+
+              <button onclick="setPacketScenario('killswitch')" id="scen-killswitch" class="scen-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 transition cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-mono font-bold text-violet-400">04 // KILL-SWITCH</span>
+                  <i data-lucide="scissors" class="w-4 h-4 text-violet-400"></i>
+                </div>
+                <div class="text-sm font-semibold text-white">ทดสอบปุ่ม VPN Kill-Switch</div>
+                <div class="text-[11px] text-slate-400 mt-1">ตัดการส่งออก WAN ทันทีเมื่อกดสวิตช์ แต่ยังใช้ NAS ภายในได้</div>
+              </button>
+            </div>
+
+            <!-- Live Scenario Telemetry Description Box -->
+            <div id="scenario-detail-box" class="mt-3 p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div id="scen-status-icon" class="p-2 rounded-lg bg-cyan-500/15 text-cyan-400 mt-0.5">
+                  <i data-lucide="activity" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 id="scen-detail-title" class="text-sm font-semibold text-white">เส้นทางข้อมูล: การรับ-ส่งความเร็วสูงผ่าน Wi-Fi 7 Multi-Link Operation (MLO)</h4>
+                  <p id="scen-detail-desc" class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                    ข้อมูลขาเข้าจากพอร์ต 10G WAN วิ่งผ่านวงจรตรวจสอบความปลอดภัย IPS NPU แบบ Zero-Copy และกระจายออกทางเสาอากาศ Wi-Fi 7 ทั้งย่าน 6GHz และ 5GHz พร้อมกัน (Aggregated 9.4 Gbps)
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 shrink-0 font-mono text-xs border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-800">
+                <div>
+                  <span class="text-slate-500 block text-[10px]">THROUGHPUT</span>
+                  <span id="scen-metric-speed" class="text-cyan-300 font-bold">9.42 Gbps</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block text-[10px]">IPS ACTION</span>
+                  <span id="scen-metric-action" class="text-emerald-400 font-bold">PASS / CLEAN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 4 COLS: 8-Component Selector & Deep Hardware Inspector -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          
+          <!-- 8 Components Quick Selector Grid -->
+          <div class="glass-panel rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i>
+                <span>8 ชิ้นส่วนหลักของ AURA-GUARD W7-PRO</span>
+              </h3>
+              <span class="text-[11px] font-mono text-slate-400">คลิกเพื่อซูมดู</span>
+            </div>
+
+            <div id="component-selector-list" class="grid grid-cols-2 gap-2">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Selected Component Detailed Inspector Card -->
+          <div id="component-inspector-card" class="glass-panel rounded-2xl p-5 flex-1 flex flex-col justify-between border-cyan-500/30">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="insp-badge" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-mono text-xs font-semibold">
+                  MODULE 01 / 08
+                </span>
+                <span id="insp-temp" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                  TEMP: 41°C
+                </span>
+              </div>
+
+              <h2 id="insp-title-th" class="text-xl font-bold text-white leading-snug">
+                เสาอากาศ 6 เสา Wi-Fi 7 MLO
+              </h2>
+              <p id="insp-title-en" class="text-xs font-mono text-cyan-400 mt-0.5">
+                6x High-Gain Tri-Band Dipole Array (2.4 / 5 / 6 GHz)
+              </p>
+
+              <p id="insp-desc" class="mt-3 text-sm text-slate-300 leading-relaxed">
+                ชุดเสาอากาศกำลังส่งสูงแบบแยกย่านความถี่อิสระ 6 ต้น รองรับเทคโนโลยี Multi-Link Operation (MLO) และช่องสัญญาณกว้างพิเศษ 320MHz บนคลื่น 6GHz ทำให้สมาร์ตโฟนและโน้ตบุ๊กเชื่อมต่อ 2 ย่านความถี่พร้อมกัน ลดอาการแลคและสัญญาณหลุด
+              </p>
+
+              <!-- Technical Specs Table -->
+              <div class="mt-4 space-y-2 border-t border-slate-800/90 pt-3">
+                <div class="text-xs font-mono text-slate-400 uppercase">ข้อมูลจำเพาะทางวิศวกรรม</div>
+                <div id="insp-specs-list" class="space-y-1.5 text-xs">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Security & Engineering Role Callout -->
+              <div class="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+                <div class="flex items-center gap-1.5 text-xs font-semibold text-emerald-300 mb-1">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  <span>บทบาทด้านความปลอดภัย & เสถียรภาพ</span>
+                </div>
+                <p id="insp-security-note" class="text-xs text-slate-300 leading-relaxed">
+                  รองรับการเข้ารหัส WPA3-Enterprise 192-bit และแยก SSID สำหรับอุปกรณ์ IoT อัตโนมัติ ป้องกันอุปกรณ์สมาร์ตโฮมแอบเข้าถึงข้อมูลในเครือข่ายหลัก
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Action inside Inspector -->
+            <div class="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+              <button onclick="cycleComponent(-1)" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300 flex items-center gap-1 transition cursor-pointer">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> ก่อนหน้า
+              </button>
+              <button id="insp-special-action-btn" onclick="triggerComponentSpecialAction()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-xs font-semibold text-cyan-200 transition cursor-pointer">
+                เปิดโหมดดูภายใน
+              </button>
+              <button onclick="cycleComponent(1)" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300 flex items-center gap-1 transition cursor-pointer">
+                ถัดไป <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: SECURITY ARCHITECTURE & DUAL M.2 NVMe RAID 1 LAB         -->
+    <!-- =================================================================== -->
+    <section id="section-security-storage" class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-8 border-t border-slate-800/80">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- LEFT 6 COLS: Multi-Layer Security Engine Breakdown -->
+        <div class="lg:col-span-6 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
+                ZERO-TRUST GATEWAY ENGINE
+              </span>
+              <span class="text-xs font-mono text-slate-400">THREAT DB v2026.12</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">สถาปัตยกรรมเกตเวย์ความปลอดภัย 4 ชั้น</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              ทำงานบนชิป NPU แยกอิสระ ไม่ดึงทรัพยากร CPU หลัก ทำให้เปิดระบบป้องกันภัยคุกคามเต็มรูปแบบได้ที่ความเร็ว 10Gbps
+            </p>
+
+            <!-- 4 Interactive Security Layers -->
+            <div class="mt-5 space-y-3">
+              <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/40 transition">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <div class="p-2.5 rounded-xl bg-cyan-500/15 text-cyan-400 shrink-0">
+                      <i data-lucide="scan-line" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-sm sm:text-base font-semibold text-white">1. Hardware Deep Packet Inspection (IPS/IDS)</h4>
+                      <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        ตรวจสอบลายเซ็นมัลแวร์, Ransomware C2 และ DDoS Flood ในระดับฮาร์ดแวร์พร้อมอัปเดตฐานข้อมูลภัยคุกคามอัตโนมัติ
+                      </p>
+                    </div>
+                  </div>
+                  <label class="inline-flex items-center cursor-pointer shrink-0">
+                    <input type="checkbox" checked onchange="toggleSecurityFeature('IPS Engine', this.checked)" class="sr-only peer" />
+                    <div class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-cyan-500 relative"></div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500/40 transition">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <div class="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 shrink-0">
+                      <i data-lucide="key-round" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-sm sm:text-base font-semibold text-white">2. WireGuard & IPsec Crypto Offload</h4>
+                      <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        เข้ารหัสทราฟฟิกทั้งบ้านผ่าน WireGuard VPN ความเร็วสูงสุด 4.8 Gbps โดยใช้เอนจิน ChaCha20-Poly1305 ในตัวชิป
+                      </p>
+                    </div>
+                  </div>
+                  <label class="inline-flex items-center cursor-pointer shrink-0">
+                    <input type="checkbox" checked onchange="toggleSecurityFeature('WireGuard VPN Offload', this.checked)" class="sr-only peer" />
+                    <div class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500 relative"></div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-amber-500/40 transition">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <div class="p-2.5 rounded-xl bg-amber-500/15 text-amber-400 shrink-0">
+                      <i data-lucide="network" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-sm sm:text-base font-semibold text-white">3. IoT Zero-Trust VLAN Micro-Segmentation</h4>
+                      <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        กักบริเวณกล้องวงจรปิดและอุปกรณ์สมาร์ตโฮมให้อยู่คนละวง VLAN ป้องกันการสแกนพอร์ตหรือโจมตีข้ามไปยังคอมพิวเตอร์และ NAS
+                      </p>
+                    </div>
+                  </div>
+                  <label class="inline-flex items-center cursor-pointer shrink-0">
+                    <input type="checkbox" checked onchange="toggleSecurityFeature('IoT VLAN Isolation', this.checked)" class="sr-only peer" />
+                    <div class="w-10 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500 relative"></div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-rose-500/40 transition">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <div class="p-2.5 rounded-xl bg-rose-500/15 text-rose-400 shrink-0">
+                      <i data-lucide="power-off" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-sm sm:text-base font-semibold text-white">4. Hardware Physical VPN Kill-Switch Relay</h4>
+                      <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        รีเลย์ตัดวงจรส่งออก WAN ระดับฮาร์ดแวร์ ป้องกันข้อมูลหลุดออกนอกอุโมงค์ VPN แม้ซอฟต์แวร์จะเกิดข้อผิดพลาด
+                      </p>
+                    </div>
+                  </div>
+                  <button onclick="toggleKillSwitch()" id="sec-card-ks-btn" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono shrink-0 cursor-pointer">
+                    ARMED
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Security Event Feed -->
+          <div class="mt-4 p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs">
+            <div class="flex items-center justify-between text-slate-400 mb-1.5">
+              <span>REAL-TIME SECURITY AUDIT LOG</span>
+              <span class="text-emerald-400">● MONITORING</span>
+            </div>
+            <div id="security-audit-line" class="text-cyan-300 truncate">
+              [21:55:02] IPS-NPU: Blocked Inbound Port-Scan from 185.220.101.44 -> Dropped in 0.04ms
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 6 COLS: Dual M.2 NVMe RAID 1 Storage Lab -->
+        <div class="lg:col-span-6 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between border-amber-500/25">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-xs">
+                INTERNAL DUAL M.2 NVMe RAID 1 NAS
+              </span>
+              <span id="raid-overall-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
+                ARRAY: HEALTHY (MIRRORED)
+              </span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-bold text-white">ห้องทดลองสตอเรจ Dual M.2 NVMe RAID 1 ในตัว</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              จำลองการทำงานของ SSD NVMe PCIe Gen4 ขนาด 2TB จำนวน 2 ตัวที่เขียนข้อมูลเหมือนกันแบบ Mirroring เพื่อป้องกันข้อมูลสูญหายหากไดรฟ์ตัวใดตัวหนึ่งเสีย
+            </p>
+
+            <!-- Dual NVMe Slot Visual Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+              <!-- Slot A -->
+              <div id="nvme-slot-a-card" class="p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/40 transition-all">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-mono font-bold text-white bg-slate-800 px-2.5 py-1 rounded-lg">M.2 SLOT A (PRIMARY)</span>
+                  <span id="slot-a-status" class="text-xs font-mono text-emerald-400 font-semibold">● ONLINE</span>
+                </div>
+                <div class="text-sm font-semibold text-slate-200 mt-2">AURA-NVMe Pro 2TB Gen4</div>
+                <div class="text-[11px] font-mono text-slate-400 mt-0.5">S/N: AG-NVME-8841A • AES-256-XTS</div>
+
+                <div class="mt-3 space-y-2 text-xs font-mono">
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">อุณหภูมิ:</span>
+                    <span id="slot-a-temp" class="text-amber-300">43°C</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">สุขภาพ SSD (TBW):</span>
+                    <span id="slot-a-health" class="text-emerald-400">99% (14.2 TB)</span>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] mb-1">
+                      <span class="text-slate-400">พื้นที่ใช้งาน (RAID 1):</span>
+                      <span id="slot-a-usage-text" class="text-cyan-300">680 GB / 2,000 GB</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                      <div id="slot-a-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500" style="width: 34%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slot B -->
+              <div id="nvme-slot-b-card" class="p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/40 transition-all">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-mono font-bold text-white bg-slate-800 px-2.5 py-1 rounded-lg">M.2 SLOT B (MIRROR)</span>
+                  <span id="slot-b-status" class="text-xs font-mono text-emerald-400 font-semibold">● SYNCED</span>
+                </div>
+                <div class="text-sm font-semibold text-slate-200 mt-2">AURA-NVMe Pro 2TB Gen4</div>
+                <div class="text-[11px] font-mono text-slate-400 mt-0.5">S/N: AG-NVME-8842B • AES-256-XTS</div>
+
+                <div class="mt-3 space-y-2 text-xs font-mono">
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">อุณหภูมิ:</span>
+                    <span id="slot-b-temp" class="text-amber-300">44°C</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">สุขภาพ SSD (TBW):</span>
+                    <span id="slot-b-health" class="text-emerald-400">99% (14.2 TB)</span>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] mb-1">
+                      <span class="text-slate-400">ข้อมูลสำเนาคู่ขนาน:</span>
+                      <span id="slot-b-usage-text" class="text-cyan-300">680 GB / 2,000 GB</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                      <div id="slot-b-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500" style="width: 34%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RAID 1 Interactive Simulation Controls -->
+            <div class="mt-5 p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+              <div class="text-xs font-mono text-slate-400 uppercase mb-3">แผงจำลองสถานการณ์สตอเรจ RAID 1</div>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="simulateRaidWrite()" id="btn-raid-write" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-xs font-semibold text-cyan-200 flex items-center gap-2 transition cursor-pointer">
+                  <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+                  <span>เขียนไฟล์สำรองข้อมูล +50 GB</span>
+                </button>
+
+                <button onclick="simulateDriveFailure()" id="btn-raid-fail" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-xs font-semibold text-rose-200 flex items-center gap-2 transition cursor-pointer">
+                  <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                  <span>จำลองไดรฟ์ Slot A เสีย</span>
+                </button>
+
+                <button onclick="rebuildRaidArray()" id="btn-raid-rebuild" disabled class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 disabled:opacity-40 disabled:pointer-events-none border border-emerald-500/40 text-xs font-semibold text-emerald-200 flex items-center gap-2 transition cursor-pointer">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                  <span>เปลี่ยน SSD & Rebuild RAID 1</span>
+                </button>
+              </div>
+
+              <div id="raid-status-message" class="mt-3 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                ✅ สถานะปกติ: ข้อมูลทั้งหมด 680 GB ถูกเขียนลงทั้ง M.2 Slot A และ Slot B พร้อมกันด้วยความเร็ว 3,450 MB/s (Zero Data Loss Protection)
+              </div>
+            </div>
+          </div>
+
+          <!-- Encrypted NAS Quick Stats -->
+          <div class="mt-4 grid grid-cols-3 gap-2 text-center font-mono">
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-[10px] text-slate-500">ENCRYPTION</div>
+              <div class="text-xs font-bold text-amber-300 mt-0.5">AES-256-XTS</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-[10px] text-slate-500">PROTOCOL</div>
+              <div class="text-xs font-bold text-cyan-300 mt-0.5">SMB3 / SFTP</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+              <div class="text-[10px] text-slate-500">FAULT TOLERANCE</div>
+              <div class="text-xs font-bold text-emerald-300 mt-0.5">1 DRIVE FAIL</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: INTERACTIVE ROUTER CLI CONSOLE                           -->
+    <!-- =================================================================== -->
+    <section id="section-cli" class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 pb-12">
+      <div class="glass-panel rounded-2xl overflow-hidden border-slate-800 shadow-2xl">
+        <!-- Terminal Title Bar -->
+        <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            <span class="ml-2 text-xs font-mono text-slate-300 font-semibold">
+              aura-guard@w7-pro:~# — AURA-OS Security Shell v4.2 (SSH / Serial Console)
+            </span>
+          </div>
+          <div class="text-[11px] font-mono text-slate-400">
+            พิมพ์คำสั่งหรือคลิกปุ่มคำสั่งลัดด้านล่าง
+          </div>
+        </div>
+
+        <!-- Quick Clickable CLI Commands -->
+        <div class="bg-slate-900/90 px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-mono text-slate-400">คำสั่งลัด:</span>
+          <button onclick="runCliCommand('help')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 hover:text-cyan-300 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">help</button>
+          <button onclick="runCliCommand('show status')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 hover:text-cyan-300 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">show status</button>
+          <button onclick="runCliCommand('show wifi7 mlo')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 hover:text-cyan-300 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">show wifi7 mlo</button>
+          <button onclick="runCliCommand('show threat-ips')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 hover:text-cyan-300 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">show threat-ips</button>
+          <button onclick="runCliCommand('show nvme raid')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 hover:text-cyan-300 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">show nvme raid</button>
+          <button onclick="runCliCommand('toggle killswitch')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">toggle killswitch</button>
+          <button onclick="runCliCommand('scan network')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-300 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">scan network</button>
+          <button onclick="runCliCommand('clear')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-slate-400 transition cursor-pointer">clear</button>
+        </div>
+
+        <!-- Terminal Output Stream -->
+        <div id="cli-output" class="bg-[#04070d] p-4 h-72 overflow-y-auto font-mono text-xs sm:text-sm space-y-2 text-slate-300">
+          <div class="text-cyan-400">Welcome to AURA-OS v4.2.0-sec (AURA-GUARD W7-PRO Hardware Digital Twin)</div>
+          <div class="text-slate-400">System: Quad-Core ARM Cortex-A73 @ 2.2GHz + Dedicated 10G Crypto/IPS NPU | RAM: 4GB DDR4 ECC</div>
+          <div class="text-emerald-400">Type 'help' or 'status' for available Thai/English diagnostic commands.</div>
+        </div>
+
+        <!-- Terminal Input Form -->
+        <form onsubmit="handleCliSubmit(event)" class="bg-[#060a12] px-4 py-3 border-t border-slate-800 flex items-center gap-2 font-mono text-xs sm:text-sm">
+          <span class="text-emerald-400 font-bold shrink-0">aura-guard@w7-pro:~#</span>
+          <input id="cli-input" type="text" autocomplete="off" placeholder="พิมพ์คำสั่ง เช่น show status, toggle killswitch, show nvme raid ..." class="w-full bg-transparent text-white focus:outline-none placeholder-slate-600" />
+          <button type="submit" class="px-3 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 text-xs font-semibold shrink-0 cursor-pointer">
+            RUN
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-800/80 bg-[#050810] py-6 px-4 sm:px-6">
+      <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div>
+          <span class="text-white font-semibold">AURA-GUARD W7-PRO</span> — เว็บแอปพลิเคชันเจาะลึก 1 อุปกรณ์รอบตัวด้านเครือข่ายและความปลอดภัยไซเบอร์ 3 มิติ
+        </div>
+        <button onclick="showCoverPage()" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-4 cursor-pointer">
+          กลับสู่หน้าปก Executive Cover Page ↑
+        </button>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: 3D DIGITAL TWIN, SIMULATORS & INTERACTIVE LOGIC           -->
+  <!-- ===================================================================== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    /* --------------------------------------------------------------------- */
+    /* 1. COVER PAGE ANIMATED NETWORK CANVAS & NAVIGATION                    */
+    /* --------------------------------------------------------------------- */
+    (function initCoverCanvas() {
+      const canvas = document.getElementById('cover-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        particles = [];
+        const count = Math.min(75, Math.floor((width * height) / 18000));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            r: Math.random() * 2 + 1
+          });
+        }
+      }
+
+      function animateCover() {
+        if (!document.getElementById('cover-page').classList.contains('cover-hidden')) {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0, 229, 255, 0.55)';
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const dx = p.x - p2.x;
+              const dy = p.y - p2.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 145) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = `rgba(0, 229, 255, ${0.18 * (1 - dist / 145)})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+        requestAnimationFrame(animateCover);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animateCover();
+    })();
+
+    function enterHardwareLab(target) {
+      const cover = document.getElementById('cover-page');
+      cover.classList.add('cover-hidden');
+      setTimeout(() => {
+        if (target === 'packet') {
+          scrollToSection('section-packet');
+          setAssemblyMode('open');
+        } else if (target === 'storage') {
+          scrollToSection('section-security-storage');
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 300);
+    }
+
+    function showCoverPage() {
+      const cover = document.getElementById('cover-page');
+      cover.classList.remove('cover-hidden');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        const yOffset = -76;
+        const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+
+    /* --------------------------------------------------------------------- */
+    /* 2. HARDWARE COMPONENT DATABASE (8 INTERNAL & EXTERNAL MODULES)        */
+    /* --------------------------------------------------------------------- */
+    const COMPONENTS_DATA = [
+      {
+        id: 'antennas',
+        num: '01',
+        shortName: 'เสาอากาศ 6 เสา Wi-Fi 7',
+        titleTh: 'เสาอากาศ 6 เสา Wi-Fi 7 MLO',
+        titleEn: '6x High-Gain Tri-Band Dipole Array (2.4 / 5 / 6 GHz)',
+        temp: '41°C',
+        thermalScore: 0.25,
+        desc: 'ชุดเสาอากาศกำลังส่งสูงแบบแยกย่านความถี่อิสระ 6 ต้น รองรับเทคโนโลยี Multi-Link Operation (MLO) และช่องสัญญาณกว้างพิเศษ 320MHz บนคลื่น 6GHz ทำให้สมาร์ตโฟนและโน้ตบุ๊กเชื่อมต่อ 2 ย่านความถี่พร้อมกัน ลดอาการแลคและสัญญาณหลุด',
+        specs: [
+          ['มาตรฐานไร้สาย', 'IEEE 802.11be (Wi-Fi 7 BE19000)'],
+          ['แบนด์วิดท์สูงสุด', '320 MHz (4K-QAM Modulation)'],
+          ['กำลังขยายเสาอากาศ', '6x 5dBi Omni-Directional Brass Core']
+        ],
+        securityNote: 'รองรับการเข้ารหัส WPA3-Enterprise 192-bit และแยก SSID สำหรับอุปกรณ์ IoT อัตโนมัติ ป้องกันอุปกรณ์สมาร์ตโฮมแอบเข้าถึงข้อมูลในเครือข่ายหลัก',
+        cameraPos: { x: 0, y: 4.5, z: 7.2 },
+        cameraTarget: { x: 0, y: 1.5, z: -1.0 },
+        pinOffset: { x: -2.4, y: 2.6, z: -1.4 },
+        requiresOpen: false,
+        specialLabel: 'สลับดูมุมสูงเสาอากาศ'
+      },
+      {
+        id: 'oled',
+        num: '02',
+        shortName: 'หน้าจอสัมผัส OLED ด้านหน้า',
+        titleTh: 'หน้าจอสัมผัส OLED ด้านหน้า',
+        titleEn: 'Front 2.4" Capacitive AMOLED Telemetry Display',
+        temp: '38°C',
+        thermalScore: 0.2,
+        desc: 'หน้าจอแสดงสถานะอัจฉริยะด้านหน้าตัวเครื่อง แสดงความเร็วอินเทอร์เน็ตแบบเรียลไทม์ สถานะการบล็อกภัยคุกคาม IPS สถานะอุโมงค์ VPN และสุขภาพของ M.2 NVMe RAID 1 โดยไม่ต้องเปิดแอปบนมือถือ',
+        specs: [
+          ['ประเภทหน้าจอ', '2.4-inch Full-Color AMOLED Touch'],
+          ['ข้อมูลที่แสดงผล', 'Throughput, IPS Alerts, VPN & RAID Status'],
+          ['การแจ้งเตือน', 'เปลี่ยนเป็นสีแดงกะพริบทันทีเมื่อพบการโจมตี']
+        ],
+        securityNote: 'แจ้งเตือนผู้ใช้งานด้วยสายตาทันทีเมื่อมีการสแกนพอร์ตผิดปกติหรือเมื่อปุ่ม VPN Kill-Switch ถูกเปิดใช้งาน พร้อมระบบล็อกหน้าจอด้วย PIN 4 หลัก',
+        cameraPos: { x: 0, y: 1.4, z: 6.2 },
+        cameraTarget: { x: 0, y: 0.55, z: 1.9 },
+        pinOffset: { x: 0, y: 0.65, z: 2.05 },
+        requiresOpen: false,
+        specialLabel: 'ทดสอบแจ้งเตือนบน OLED'
+      },
+      {
+        id: 'soc',
+        num: '03',
+        shortName: 'ชิป Quad-Core + IPS NPU',
+        titleTh: 'ชิป Quad-Core + Crypto/IPS Engine',
+        titleEn: 'Quad-Core ARM Cortex-A73 @ 2.2GHz + 10G Security NPU',
+        temp: '68°C',
+        thermalScore: 0.88,
+        desc: 'หัวใจประมวลผลหลักแบบ Quad-Core ทำงานร่วมกับชิปเร่งความเร็วฮาร์ดแวร์ NPU เฉพาะทาง ทำหน้าที่ตรวจสอบแพ็กเก็ตเชิงลึก (Deep Packet Inspection) และเข้ารหัสข้อมูลความเร็วสูงโดยไม่หน่วงความเร็วอินเทอร์เน็ต',
+        specs: [
+          ['สถาปัตยกรรม CPU', 'Quad-Core ARMv8-A 64-bit @ 2.2 GHz'],
+          ['หน่วยประมวลผลความปลอดภัย', 'Dedicated IPS/IDS & AES-256/ChaCha20 NPU'],
+          ['หน่วยความจำระบบ', '4GB DDR4 ECC (Error-Correcting Code)']
+        ],
+        securityNote: 'ประมวลผล WireGuard VPN และตรวจจับมัลแวร์ระดับ 10Gbps ในระดับซิลิคอน พร้อมระบบ Secure Boot ตรวจสอบลายเซ็นเฟิร์มแวร์ทุกครั้งที่เปิดเครื่อง',
+        cameraPos: { x: -2.2, y: 4.8, z: 3.6 },
+        cameraTarget: { x: -0.6, y: 0.45, z: 0.1 },
+        pinOffset: { x: -0.65, y: 0.55, z: 0.15 },
+        requiresOpen: true,
+        specialLabel: 'เปิดฝาบนส่องชิป NPU'
+      },
+      {
+        id: 'ports',
+        num: '04',
+        shortName: 'พอร์ต 10G WAN / 2.5G PoE+',
+        titleTh: 'พอร์ต 10G WAN / 2.5G PoE+ LAN',
+        titleEn: '10GbE SFP+/RJ45 Combo WAN + 4x 2.5GbE PoE+ LAN',
+        temp: '54°C',
+        thermalScore: 0.62,
+        desc: 'พอร์ตเชื่อมต่อแบบมีสายระดับองค์กรด้านหลังเครื่อง รองรับอินเทอร์เน็ตไฟเบอร์ความเร็วสูง 10Gbps พร้อมพอร์ต 2.5GbE LAN จำนวน 4 ช่องที่จ่ายไฟ PoE+ (รวม 65W) สำหรับกล้องวงจรปิดและ Access Point ได้โดยตรง',
+        specs: [
+          ['พอร์ต WAN ขาเข้า', '1x 10G RJ45 + 1x 10G SFP+ Fiber Cage'],
+          ['พอร์ต LAN ภายใน', '4x 2.5GbE RJ45 (IEEE 802.3at PoE+ 65W)'],
+          ['การป้องกันไฟกระชาก', '6kV Surge & ESD Hardware Isolation']
+        ],
+        securityNote: 'รองรับการทำ Dual-WAN Failover สลับสายอัตโนมัติใน 0.3 วินาที และแยก VLAN ระดับพอร์ต (Port-Based VLAN) สำหรับอุปกรณ์กล้องวงจรปิด PoE',
+        cameraPos: { x: 0, y: 2.3, z: -6.4 },
+        cameraTarget: { x: 0, y: 0.55, z: -1.8 },
+        pinOffset: { x: -0.9, y: 0.6, z: -1.95 },
+        requiresOpen: false,
+        specialLabel: 'หมุนไปดูพอร์ตด้านหลัง'
+      },
+      {
+        id: 'nvme',
+        num: '05',
+        shortName: 'สล็อต Dual M.2 NVMe SSD',
+        titleTh: 'สล็อต Dual M.2 NVMe SSD ในตัว',
+        titleEn: 'Dual M.2 2280 PCIe Gen4 NVMe RAID 1 Storage Slots',
+        temp: '46°C',
+        thermalScore: 0.48,
+        desc: 'ช่องติดตั้ง SSD ความเร็วสูง M.2 2280 จำนวน 2 สล็อตบนเมนบอร์ด เปลี่ยนเราเตอร์ให้กลายเป็น Private Cloud NAS ส่วนตัวในบ้าน รองรับการสำรองข้อมูลอัตโนมัติแบบ RAID 1 Mirroring ไม่ต้องพึ่งคลาวด์ภายนอก',
+        specs: [
+          ['อินเทอร์เฟซ', '2x M.2 2280 Key-M (PCIe Gen4 x2)'],
+          ['โหมดสตอเรจ', 'Hardware-Assisted RAID 1 (Mirror) / RAID 0'],
+          ['ความจุสูงสุด', 'รองรับสูงสุด 8TB (4TB x 2)']
+        ],
+        securityNote: 'เข้ารหัสข้อมูลทั้งพาร์ติชันด้วยมาตรฐาน AES-256-XTS ผูกกับกุญแจฮาร์ดแวร์ TPM 2.0 แม้ถอด SSD ออกจากเครื่องก็ไม่สามารถอ่านข้อมูลได้',
+        cameraPos: { x: 2.8, y: 4.5, z: 3.4 },
+        cameraTarget: { x: 1.15, y: 0.45, z: 0.25 },
+        pinOffset: { x: 1.25, y: 0.52, z: 0.25 },
+        requiresOpen: true,
+        specialLabel: 'เปิดฝาดูสล็อต M.2 คู่'
+      },
+      {
+        id: 'pcb',
+        num: '06',
+        shortName: 'แผงวงจร PCB 12 ชั้น & EMI',
+        titleTh: 'แผงวงจร PCB 12 ชั้น & เกราะ EMI',
+        titleEn: '12-Layer Immersion-Gold PCB & RF EMI Shielding',
+        temp: '42°C',
+        thermalScore: 0.35,
+        desc: 'แผงวงจรหลักความหนาแน่นสูง 12 ชั้นเคลือบทองคำแท้ (ENIG) เพื่อลดสัญญาณรบกวนความถี่สูง 6GHz พร้อมฝาครอบโลหะป้องกันคลื่นแม่เหล็กไฟฟ้า (EMI Shielding Cages) แยกภาคจ่ายไฟและภาครับส่งวิทยุออกจากกัน',
+        specs: [
+          ['โครงสร้างแผ่นวงจร', '12-Layer Low-Loss Rogers/FR4 Hybrid PCB'],
+          ['การเคลือบผิว', 'ENIG (Electroless Nickel Immersion Gold)'],
+          ['ชิปความปลอดภัยเสริม', 'Discrete TPM 2.0 Crypto Co-Processor']
+        ],
+        securityNote: 'เกราะ EMI Shielding ป้องกันการดักฟังสัญญาณคลื่นแม่เหล็กไฟฟ้าระยะใกล้ (TEMPEST Side-Channel Protection) และเพิ่มความเสถียรของสัญญาณ Wi-Fi 7',
+        cameraPos: { x: -3.2, y: 5.2, z: -2.8 },
+        cameraTarget: { x: 0, y: 0.35, z: 0 },
+        pinOffset: { x: -1.45, y: 0.38, z: -0.75 },
+        requiresOpen: true,
+        specialLabel: 'เปิดโหมด X-Ray Blueprint'
+      },
+      {
+        id: 'heatsink',
+        num: '07',
+        shortName: 'ฮีตซิงก์อะลูมิเนียม CNC',
+        titleTh: 'ฮีตซิงก์อะลูมิเนียม & ท่อนำความร้อน',
+        titleEn: 'Anodized CNC Finned Heatsink & Copper Heatpipe',
+        temp: '51°C',
+        thermalScore: 0.56,
+        desc: 'ชุดระบายความร้อนแบบไร้พัดลม (Silent Passive Cooling) ทำจากอะลูมิเนียมขึ้นรูป CNC พร้อมท่อนำความร้อนทองแดงบริสุทธิ์ ดึงความร้อนออกจากชิป SoC, NPU และ SSD NVMe สู่ครีบระบายอากาศด้านบนอย่างเงียบสนิท 0dB',
+        specs: [
+          ['วัสดุระบายความร้อน', 'CNC Anodized Aluminum + Sintered Copper Pipe'],
+          ['ระดับเสียงรบกวน', '0 dBA (100% Fanless Passive Thermal Design)'],
+          ['แผ่นนำความร้อน', 'High-Conductivity 12.8 W/mK Thermal Pads']
+        ],
+        securityNote: 'ป้องกันปัญหา Thermal Throttling เมื่อชิป NPU ต้องเข้ารหัสทราฟฟิก VPN และสแกนแพ็กเก็ต IPS ต่อเนื่องตลอด 24 ชั่วโมง 365 วัน',
+        cameraPos: { x: 2.5, y: 4.8, z: 4.2 },
+        cameraTarget: { x: -0.4, y: 0.85, z: -0.1 },
+        pinOffset: { x: -0.5, y: 0.95, z: -0.25 },
+        requiresOpen: true,
+        specialLabel: 'ดูภาพถ่ายความร้อน Thermal'
+      },
+      {
+        id: 'killswitch',
+        num: '08',
+        shortName: 'ปุ่มฮาร์ดแวร์ VPN Kill-Switch',
+        titleTh: 'ปุ่มฮาร์ดแวร์ VPN Kill-Switch',
+        titleEn: 'Physical Hardware VPN Kill-Switch & Isolation Toggle',
+        temp: '36°C',
+        thermalScore: 0.18,
+        desc: 'สวิตช์ฮาร์ดแวร์จริงบริเวณขอบด้านข้างตัวเครื่อง ออกแบบมาเพื่อความเป็นส่วนตัวขั้นสูงสุด เมื่อเลื่อนเปิดใช้งาน วงจรจะตัดการส่งข้อมูลออกสู่อินเทอร์เน็ตทันทีหากอุโมงค์ VPN หลุด ป้องกัน IP จริงรั่วไหลอย่างเด็ดขาด',
+        specs: [
+          ['กลไกการทำงาน', 'Hardware GPIO Interrupt + MAC Gate Cutoff'],
+          ['เวลาตอบสนอง', '< 0.5 มิลลิวินาที (Instant Circuit Cut)'],
+          ['สถานะไฟ LED', 'เขียว = VPN ปกติ / แดง = ตัดทราฟฟิก WAN']
+        ],
+        securityNote: 'แม้ระบบปฏิบัติการหรือแอปพลิเคชันจะค้าง วงจรฮาร์ดแวร์จะยังล็อกพอร์ต WAN ไว้จนกว่าการเชื่อมต่อ VPN ที่เข้ารหัสจะกลับมาสมบูรณ์ แต่ยังเข้าถึงไฟล์ใน NVMe NAS ภายในบ้านได้',
+        cameraPos: { x: 5.2, y: 2.2, z: 3.2 },
+        cameraTarget: { x: 2.35, y: 0.55, z: 0.8 },
+        pinOffset: { x: 2.48, y: 0.58, z: 0.8 },
+        requiresOpen: false,
+        specialLabel: 'กดทดสอบสวิตช์ Kill-Switch'
+      }
+    ];
+
+
+    /* --------------------------------------------------------------------- */
+    /* 3. APPLICATION GLOBAL STATE                                           */
+    /* --------------------------------------------------------------------- */
+    const state = {
+      selectedComponentId: 'antennas',
+      assemblyMode: 'assembled', // 'assembled' | 'open' | 'exploded'
+      materialMode: 'pbr',       // 'pbr' | 'xray' | 'thermal'
+      packetScenario: 'normal',  // 'normal' | 'ddos' | 'nas' | 'killswitch'
+      killSwitchEngaged: false,
+      showHotspots: true,
+      raidSlotAFailed: false,
+      raidUsedGB: 680,
+      raidTotalGB: 2000
+    };
+
+
+    /* --------------------------------------------------------------------- */
+    /* 4. THREE.JS 3D DIGITAL TWIN ENGINE                                    */
+    /* --------------------------------------------------------------------- */
+    let scene, camera, renderer, controls, raycaster, mouse;
+    let routerRootGroup, topLidGroup, heatsinkGroup, pcbGroup, nvmeGroup, antennasGroup, portsGroup, oledMesh, killSwitchLever, killSwitchLed, underglowBarMesh, explodedGuidesGroup;
+    let oledCanvas, oledCtx, oledTexture;
+    let packetMeshes = [];
+    let clickableMeshes = [];
+    let hotspotElements = {};
+    let cameraAnim = null;
+    let hoveredComponentId = null;
+
+    // Materials dictionary for dynamic switching (PBR / X-Ray / Thermal)
+    const trackedMaterials = [];
+
+    function registerMaterial(mat, baseColorHex, thermalScore = 0.3, isMetal = false) {
+      trackedMaterials.push({
+        mat,
+        baseColor: new THREE.Color(baseColorHex),
+        baseEmissive: mat.emissive ? mat.emissive.clone() : new THREE.Color(0x000000),
+        baseEmissiveIntensity: mat.emissiveIntensity !== undefined ? mat.emissiveIntensity : 0,
+        baseRoughness: mat.roughness !== undefined ? mat.roughness : 0.4,
+        baseMetalness: mat.metalness !== undefined ? mat.metalness : (isMetal ? 0.85 : 0.1),
+        baseClearcoat: mat.clearcoat !== undefined ? mat.clearcoat : 0,
+        baseOpacity: mat.opacity !== undefined ? mat.opacity : 1.0,
+        baseTransparent: mat.transparent || false,
+        thermalScore
+      });
+      return mat;
+    }
+
+    function getThermalColor(score) {
+      // Blue (0.0) -> Cyan (0.25) -> Green (0.45) -> Yellow (0.65) -> Red (1.0)
+      const c = new THREE.Color();
+      if (score < 0.25) {
+        c.lerpColors(new THREE.Color(0x1d4ed8), new THREE.Color(0x06b6d4), score / 0.25);
+      } else if (score < 0.5) {
+        c.lerpColors(new THREE.Color(0x06b6d4), new THREE.Color(0x10b981), (score - 0.25) / 0.25);
+      } else if (score < 0.75) {
+        c.lerpColors(new THREE.Color(0x10b981), new THREE.Color(0xf59e0b), (score - 0.5) / 0.25);
+      } else {
+        c.lerpColors(new THREE.Color(0xf59e0b), new THREE.Color(0xef4444), (score - 0.75) / 0.25);
+      }
+      return c;
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* PROCEDURAL HIGH-RES PBR TEXTURE GENERATORS (ALBEDO / BUMP / ROUGHNESS) */
+    /* --------------------------------------------------------------------- */
+    function createBrushedMetalTextures(baseHex = '#1e293b', streakAlpha = 0.16) {
+      const w = 512, h = 512;
+      const albedoCanvas = document.createElement('canvas');
+      albedoCanvas.width = w; albedoCanvas.height = h;
+      const actx = albedoCanvas.getContext('2d');
+
+      const bumpCanvas = document.createElement('canvas');
+      bumpCanvas.width = w; bumpCanvas.height = h;
+      const bctx = bumpCanvas.getContext('2d');
+
+      actx.fillStyle = baseHex;
+      actx.fillRect(0, 0, w, h);
+
+      bctx.fillStyle = '#808080';
+      bctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 2400; i++) {
+        const y = Math.random() * h;
+        const x = Math.random() * w;
+        const len = 40 + Math.random() * 180;
+        const bright = Math.random() > 0.5;
+        actx.fillStyle = bright ? `rgba(255,255,255,${streakAlpha * 0.55})` : `rgba(0,0,0,${streakAlpha})`;
+        actx.fillRect(x, y, len, 1.2);
+
+        bctx.fillStyle = bright ? 'rgba(215,215,215,0.22)' : 'rgba(45,45,45,0.22)';
+        bctx.fillRect(x, y, len, 1.2);
+      }
+
+      const map = new THREE.CanvasTexture(albedoCanvas);
+      map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      map.repeat.set(2, 2);
+
+      const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+      bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+      bumpMap.repeat.set(2, 2);
+
+      return { map, bumpMap };
+    }
+
+    function createCarbonWeaveTextures() {
+      const size = 128;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, size, size);
+
+      const step = 16;
+      for (let y = 0; y < size; y += step) {
+        for (let x = 0; x < size; x += step) {
+          const offset = (y / step) % 2 === 0 ? 0 : step / 2;
+          ctx.fillStyle = '#111827';
+          ctx.fillRect((x + offset) % size, y, step / 2 - 1, step / 2 - 1);
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect((x + offset + step / 2) % size, y + step / 2, step / 2 - 1, step / 2 - 1);
+        }
+      }
+
+      // Subtle laser etching in center
+      const map = new THREE.CanvasTexture(c);
+      map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      map.repeat.set(14, 10);
+      return map;
+    }
+
+    function createDetailedPcbTexture() {
+      const w = 1024, h = 768;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+
+      // Deep emerald-obsidian solder mask
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#041f1a');
+      grad.addColorStop(0.5, '#062c24');
+      grad.addColorStop(1, '#031814');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle copper ground plane grid
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 24) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += 24) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // High-density gold-plated PCIe & RF routing buses
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+      ctx.lineWidth = 2.5;
+      for (let i = 0; i < 28; i++) {
+        const y0 = 180 + i * 14;
+        ctx.beginPath();
+        ctx.moveTo(220, y0);
+        ctx.lineTo(420, y0);
+        ctx.lineTo(470, y0 + (i % 2 === 0 ? 35 : -35));
+        ctx.lineTo(760, y0 + (i % 2 === 0 ? 35 : -35));
+        ctx.stroke();
+
+        // Gold micro-vias
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(420, y0, 3, 0, Math.PI * 2);
+        ctx.arc(760, y0 + (i % 2 === 0 ? 35 : -35), 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // White silkscreen labels & grounding border
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(18, 18, w - 36, h - 36);
+
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.72)';
+      ctx.font = 'bold 18px "JetBrains Mono", monospace';
+      ctx.fillText('AURA-GUARD W7-PRO // 12-LAYER ENIG GOLD PCB REV 4.2', 42, 52);
+      ctx.font = '14px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#34d399';
+      ctx.fillText('RF-MLO-6GHZ-FRONTEND', 65, 115);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText('SOC-ARM64 + 10G-IPS-NPU', 360, 115);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText('DUAL M.2 PCIe GEN4 RAID-1', 690, 115);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function createChipIhsTexture(title, subtitle) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+
+      // Nickel-plated brushed IHS metallic base
+      const g = ctx.createLinearGradient(0, 0, 512, 512);
+      g.addColorStop(0, '#cbd5e1');
+      g.addColorStop(0.5, '#94a3b8');
+      g.addColorStop(1, '#64748b');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Machined bevel border
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(16, 16, 480, 480);
+
+      // Laser-etched dark typography
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 34px "JetBrains Mono", monospace';
+      ctx.fillText(title, 44, 120);
+
+      ctx.font = 'bold 22px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#1e293b';
+      ctx.fillText(subtitle, 44, 168);
+
+      ctx.font = '18px "JetBrains Mono", monospace';
+      ctx.fillText('AES-256-GCM / CHACHA20', 44, 240);
+      ctx.fillText('10G ZERO-COPY IPS ENGINE', 44, 275);
+      ctx.fillText('LOT: AG26-W7P-0094', 44, 420);
+
+      // Corner alignment triangle
+      ctx.fillStyle = '#d97706';
+      ctx.beginPath();
+      ctx.moveTo(42, 455);
+      ctx.lineTo(74, 455);
+      ctx.lineTo(42, 423);
+      ctx.closePath();
+      ctx.fill();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function createNvmeLabelTexture(slotLabel) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 512;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(0, 0, 256, 512);
+
+      // Copper-graphene accent stripe
+      const g = ctx.createLinearGradient(0, 0, 256, 512);
+      g.addColorStop(0, '#d97706');
+      g.addColorStop(0.5, '#f59e0b');
+      g.addColorStop(1, '#b45309');
+      ctx.fillStyle = g;
+      ctx.fillRect(14, 14, 228, 12);
+      ctx.fillRect(14, 486, 228, 12);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 26px "JetBrains Mono", monospace';
+      ctx.fillText('AURA-NVMe', 30, 82);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 20px "JetBrains Mono", monospace';
+      ctx.fillText('PRO 2TB GEN4', 30, 114);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 22px "JetBrains Mono", monospace';
+      ctx.fillText(slotLabel, 30, 175);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '15px "JetBrains Mono", monospace';
+      ctx.fillText('AES-256-XTS HW', 30, 220);
+      ctx.fillText('RAID 1 MIRROR', 30, 245);
+      ctx.fillText('7,450 MB/s READ', 30, 270);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function createBrandPlaqueTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 128;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#090e1a';
+      ctx.fillRect(0, 0, 1024, 128);
+
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(4, 4, 1016, 120);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 34px "JetBrains Mono", monospace';
+      ctx.fillText('AURA-GUARD W7-PRO', 42, 74);
+
+      ctx.fillStyle = '#00e5ff';
+      ctx.font = 'bold 22px "JetBrains Mono", monospace';
+      ctx.fillText('// WI-FI 7 MLO & 10G SECURITY GATEWAY', 430, 72);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function initThreeJS() {
+      const container = document.getElementById('three-container');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x040710);
+      scene.fog = new THREE.FogExp2(0x040710, 0.026);
+
+      camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+      camera.position.set(4.8, 4.3, 6.5);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      container.appendChild(renderer.domElement);
+
+      // Studio Environment Reflections (PMREM + RoomEnvironment) for ultra-glossy specular highlights
+      if (THREE.RoomEnvironment) {
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        pmremGenerator.compileEquirectangularShader();
+        const envTex = pmremGenerator.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+        scene.environment = envTex;
+        pmremGenerator.dispose();
+      }
+
+      // OrbitControls
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.minDistance = 3.0;
+      controls.maxDistance = 15;
+      controls.maxPolarAngle = Math.PI * 0.49;
+      controls.target.set(0, 0.65, 0);
+
+      // Studio Three-Point & Rim Lighting Setup
+      const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.35);
+      scene.add(ambientLight);
+
+      // Overhead Studio Softbox Key Light
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
+      keyLight.position.set(5.5, 11, 6.5);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 2048;
+      keyLight.shadow.mapSize.height = 2048;
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      // Cool Cyan Edge Rim Light
+      const cyanRimLight = new THREE.SpotLight(0x00e5ff, 2.2, 22, Math.PI / 4, 0.5, 1);
+      cyanRimLight.position.set(-6.5, 5.5, -5.5);
+      scene.add(cyanRimLight);
+
+      // Warm Amber Specular Accent Light (highlights gold traces & brass antenna bases)
+      const warmAccentLight = new THREE.PointLight(0xfbbf24, 1.1, 16);
+      warmAccentLight.position.set(5.5, 3.2, -3.5);
+      scene.add(warmAccentLight);
+
+      // Soft Front Fill Light for OLED & Chamfers
+      const frontFillLight = new THREE.PointLight(0x38bdf8, 0.9, 16);
+      frontFillLight.position.set(0, 2.5, 6.5);
+      scene.add(frontFillLight);
+
+      // Reflective Dark Studio Pedestal / Turntable + Technical Grid
+      buildStudioPedestal();
+
+      // Build the Ultra-Detailed AURA-GUARD W7-PRO 3D Router Model
+      buildRouterModel();
+
+      // Build Exploded-View Technical Guide Lines
+      buildExplodedGuideLines();
+
+      // Build 3D Internal Packet Flow Particles
+      buildPacketParticles();
+
+      // Create Floating Hotspot Pins
+      buildHotspotPins();
+
+      // Raycasting for clicking & hovering 3D components
+      raycaster = new THREE.Raycaster();
+      mouse = new THREE.Vector2();
+      renderer.domElement.addEventListener('pointerdown', onCanvasPointerDown);
+      renderer.domElement.addEventListener('pointermove', onCanvasPointerMove);
+
+      window.addEventListener('resize', onWindowResize);
+      animateThree();
+    }
+
+    function buildStudioPedestal() {
+      // Glossy dark obsidian studio turntable disc
+      const discGeo = new THREE.CylinderGeometry(4.4, 4.65, 0.14, 64);
+      const discMat = new THREE.MeshPhysicalMaterial({
+        color: 0x070b14,
+        roughness: 0.12,
+        metalness: 0.85,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.08
+      });
+      const discMesh = new THREE.Mesh(discGeo, discMat);
+      discMesh.position.y = -0.07;
+      discMesh.receiveShadow = true;
+      scene.add(discMesh);
+
+      // Glowing precision cyan ring around turntable perimeter
+      const ringGeo = new THREE.RingGeometry(4.36, 4.41, 64);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.rotation.x = -Math.PI / 2;
+      ringMesh.position.y = 0.002;
+      scene.add(ringMesh);
+
+      // Subtle Blueprint Grid Floor
+      const gridHelper = new THREE.GridHelper(24, 48, 0x0e7490, 0x0b1221);
+      gridHelper.position.y = -0.14;
+      scene.add(gridHelper);
+    }
+
+    function tagClickable(mesh, componentId) {
+      mesh.userData.componentId = componentId;
+      clickableMeshes.push(mesh);
+    }
+
+    function buildRouterModel() {
+      routerRootGroup = new THREE.Group();
+      scene.add(routerRootGroup);
+
+      const brushedTitanium = createBrushedMetalTextures('#1a2436', 0.18);
+      const brushedSilver = createBrushedMetalTextures('#cbd5e1', 0.14);
+      const carbonWeaveMap = createCarbonWeaveTextures();
+
+      // 1. MACHINED CNC ALUMINUM CHASSIS BASE & CHAMFERED RAILS
+      const baseMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0x1a2436,
+          map: brushedTitanium.map,
+          bumpMap: brushedTitanium.bumpMap,
+          bumpScale: 0.008,
+          roughness: 0.26,
+          metalness: 0.9
+        }),
+        0x1a2436, 0.25, true
+      );
+
+      const chamferSilverMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0xe2e8f0,
+          map: brushedSilver.map,
+          roughness: 0.16,
+          metalness: 0.96
+        }),
+        0xe2e8f0, 0.28, true
+      );
+
+      // Rubber isolation feet under chassis
+      const footMat = new THREE.MeshStandardMaterial({ color: 0x05070c, roughness: 0.85, metalness: 0.1 });
+      [[-2.0, -1.55], [2.0, -1.55], [-2.0, 1.55], [2.0, 1.55]].forEach(([fx, fz]) => {
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.05, 24), footMat);
+        foot.position.set(fx, 0.025, fz);
+        routerRootGroup.add(foot);
+      });
+
+      const baseMesh = new THREE.Mesh(new THREE.BoxGeometry(4.84, 0.24, 3.84), baseMat);
+      baseMesh.position.y = 0.17;
+      baseMesh.castShadow = true;
+      baseMesh.receiveShadow = true;
+      routerRootGroup.add(baseMesh);
+
+      // Machined CNC Diamond-Cut Silver Trim Strip around base
+      const lowerTrim = new THREE.Mesh(new THREE.BoxGeometry(4.88, 0.035, 3.88), chamferSilverMat);
+      lowerTrim.position.y = 0.295;
+      routerRootGroup.add(lowerTrim);
+
+      // Under-chassis Status Light Bar (casts realistic glow onto studio pedestal)
+      const underglowMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
+      underglowBarMesh = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.028, 0.06), underglowMat);
+      underglowBarMesh.position.set(0, 0.065, 1.88);
+      routerRootGroup.add(underglowBarMesh);
+
+      // Brushed Titanium Side Chassis Walls with Intake Vents
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.64, 3.84), baseMat);
+      leftWall.position.set(-2.34, 0.61, 0);
+      leftWall.castShadow = true;
+      routerRootGroup.add(leftWall);
+
+      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.64, 3.84), baseMat);
+      rightWall.position.set(2.34, 0.61, 0);
+      rightWall.castShadow = true;
+      routerRootGroup.add(rightWall);
+
+      // Side CNC Silver Accent Strips
+      [-2.425, 2.425].forEach(wx => {
+        const sideStrip = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.04, 3.6), chamferSilverMat);
+        sideStrip.position.set(wx, 0.89, 0);
+        routerRootGroup.add(sideStrip);
+      });
+
+      // 2. 12-LAYER GOLD-IMMERSION PCB & EMI SHIELDING (#pcb)
+      pcbGroup = new THREE.Group();
+      pcbGroup.position.y = 0.34;
+      routerRootGroup.add(pcbGroup);
+
+      const pcbTexture = createDetailedPcbTexture();
+      const pcbBoardMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          map: pcbTexture,
+          roughness: 0.28,
+          metalness: 0.42
+        }),
+        0x062c24, 0.35, false
+      );
+      const pcbBoard = new THREE.Mesh(new THREE.BoxGeometry(4.48, 0.08, 3.48), pcbBoardMat);
+      pcbBoard.receiveShadow = true;
+      tagClickable(pcbBoard, 'pcb');
+      pcbGroup.add(pcbBoard);
+
+      // Gold PCB Traces, SMD Capacitors, & EMI Shielding Cages
+      const goldMat = registerMaterial(
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.16, metalness: 0.96 }),
+        0xfbbf24, 0.4, true
+      );
+      const emiMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0xcbd5e1,
+          map: brushedSilver.map,
+          roughness: 0.2,
+          metalness: 0.94
+        }),
+        0xcbd5e1, 0.42, true
+      );
+
+      // EMI RF Shielding Cages with stamped ventilation holes (Left Wi-Fi Radio Section)
+      const emiCage1 = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.15, 1.32), emiMat);
+      emiCage1.position.set(-1.46, 0.11, -0.65);
+      emiCage1.castShadow = true;
+      tagClickable(emiCage1, 'pcb');
+      pcbGroup.add(emiCage1);
+
+      const emiCage2 = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.15, 1.12), emiMat);
+      emiCage2.position.set(-1.46, 0.11, 0.75);
+      emiCage2.castShadow = true;
+      tagClickable(emiCage2, 'pcb');
+      pcbGroup.add(emiCage2);
+
+      // Gold RF Coaxial U.FL Connectors & SMD Chokes around EMI cages
+      const smdCapMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.3, metalness: 0.5 });
+      for (let s = 0; s < 14; s++) {
+        const smd = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.04), smdCapMat);
+        smd.position.set(-0.82 + (s % 2) * 0.12, 0.06, -1.2 + s * 0.18);
+        pcbGroup.add(smd);
+      }
+
+      // Discrete TPM 2.0 Security Chip on PCB
+      const tpmMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.25, metalness: 0.6 });
+      const tpmChip = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.05, 0.28), tpmMat);
+      tpmChip.position.set(0.35, 0.065, -1.15);
+      tagClickable(tpmChip, 'pcb');
+      pcbGroup.add(tpmChip);
+
+      // Gold PCB Standoff Screws
+      [[-2.1, -1.6], [2.1, -1.6], [-2.1, 1.6], [2.1, 1.6], [0.2, 0.9]].forEach(([sx, sz]) => {
+        const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.04, 16), goldMat);
+        screw.position.set(sx, 0.06, sz);
+        pcbGroup.add(screw);
+      });
+
+      // 3. QUAD-CORE SOC + CRYPTO/IPS NPU ENGINE WITH LASER-ETCHED IHS (#soc)
+      const substrateMat = registerMaterial(
+        new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.3, metalness: 0.4 }),
+        0x064e3b, 0.85, false
+      );
+      const socIhsTex = createChipIhsTexture('AURA-SOC', 'QUAD A73 2.2GHz');
+      const socIhsMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          map: socIhsTex,
+          roughness: 0.18,
+          metalness: 0.92
+        }),
+        0xcbd5e1, 0.95, true
+      );
+
+      const npuIhsTex = createChipIhsTexture('IPS-NPU', '10G CRYPTO AI');
+      const npuIhsMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          map: npuIhsTex,
+          roughness: 0.18,
+          metalness: 0.92
+        }),
+        0xcbd5e1, 0.92, true
+      );
+
+      // Main SoC Package
+      const mainSocSub = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.04, 0.84), substrateMat);
+      mainSocSub.position.set(-0.35, 0.06, 0.18);
+      tagClickable(mainSocSub, 'soc');
+      pcbGroup.add(mainSocSub);
+
+      const mainSocIhs = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.06, 0.68), socIhsMat);
+      mainSocIhs.position.set(-0.35, 0.11, 0.18);
+      mainSocIhs.castShadow = true;
+      tagClickable(mainSocIhs, 'soc');
+      pcbGroup.add(mainSocIhs);
+
+      // Dedicated IPS / Crypto NPU Chip
+      const npuSub = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.04, 0.66), substrateMat);
+      npuSub.position.set(-0.35, 0.06, -0.68);
+      tagClickable(npuSub, 'soc');
+      pcbGroup.add(npuSub);
+
+      const npuIhs = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.06, 0.52), npuIhsMat);
+      npuIhs.position.set(-0.35, 0.11, -0.68);
+      npuIhs.castShadow = true;
+      tagClickable(npuIhs, 'soc');
+      pcbGroup.add(npuIhs);
+
+      // 4. DUAL M.2 2280 NVMe SSD SLOTS WITH COPPER-GRAPHENE SPREADERS (#nvme)
+      nvmeGroup = new THREE.Group();
+      nvmeGroup.position.set(1.25, 0.08, 0.22);
+      pcbGroup.add(nvmeGroup);
+
+      const ssdBoardMat = registerMaterial(
+        new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.25, metalness: 0.6 }),
+        0x090d16, 0.48, false
+      );
+      const nandMat = registerMaterial(
+        new THREE.MeshPhysicalMaterial({
+          color: 0x1e293b,
+          roughness: 0.14,
+          metalness: 0.75,
+          clearcoat: 0.85,
+          clearcoatRoughness: 0.1
+        }),
+        0x1e293b, 0.52, true
+      );
+
+      ['SLOT A // PRIMARY', 'SLOT B // MIRROR'].forEach((labelTxt, idx) => {
+        const xOff = idx === 0 ? -0.46 : 0.46;
+        const stickGroup = new THREE.Group();
+        stickGroup.position.set(xOff, 0.06, 0);
+
+        // Black M.2 Key-M Socket Housing
+        const socketHousing = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.09, 0.22), ssdBoardMat);
+        socketHousing.position.set(0, 0.01, -0.96);
+        stickGroup.add(socketHousing);
+
+        // NVMe PCB Stick
+        const stick = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.035, 1.88), ssdBoardMat);
+        stick.castShadow = true;
+        tagClickable(stick, 'nvme');
+        stickGroup.add(stick);
+
+        // Gold M-Key Connector Fingers
+        const connector = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.04, 0.14), goldMat);
+        connector.position.z = -0.88;
+        stickGroup.add(connector);
+
+        // Glossy Controller & Dual NAND Flash Chips
+        const ctrlChip = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 0.32), nandMat);
+        ctrlChip.position.set(0, 0.03, -0.45);
+        tagClickable(ctrlChip, 'nvme');
+        stickGroup.add(ctrlChip);
+
+        const nand1 = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.03, 0.48), nandMat);
+        nand1.position.set(0, 0.03, 0.08);
+        tagClickable(nand1, 'nvme');
+        stickGroup.add(nand1);
+
+        // Copper-Graphene Branded Heatspreader Label Plate
+        const nvmeLabelTex = createNvmeLabelTexture(labelTxt);
+        const spreaderMat = registerMaterial(
+          new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            map: nvmeLabelTex,
+            roughness: 0.22,
+            metalness: 0.78
+          }),
+          0xd97706, 0.54, true
+        );
+        const spreader = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.015, 0.92), spreaderMat);
+        spreader.position.set(0, 0.05, 0.38);
+        tagClickable(spreader, 'nvme');
+        stickGroup.add(spreader);
+
+        // Rear Retaining Screw
+        const m2Screw = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 16), chamferSilverMat);
+        m2Screw.position.set(0, 0.03, 0.92);
+        stickGroup.add(m2Screw);
+
+        nvmeGroup.add(stickGroup);
+      });
+
+      // 5. ANODIZED CNC HEATSINK & SINTERED COPPER HEATPIPE (#heatsink)
+      heatsinkGroup = new THREE.Group();
+      heatsinkGroup.position.set(-0.35, 0.64, -0.22);
+      routerRootGroup.add(heatsinkGroup);
+
+      const hsMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0x334155,
+          map: brushedTitanium.map,
+          roughness: 0.24,
+          metalness: 0.92
+        }),
+        0x334155, 0.58, true
+      );
+      const copperMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0xea580c,
+          roughness: 0.16,
+          metalness: 0.97
+        }),
+        0xea580c, 0.68, true
+      );
+
+      const hsBase = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.08, 1.84), hsMat);
+      hsBase.castShadow = true;
+      tagClickable(hsBase, 'heatsink');
+      heatsinkGroup.add(hsBase);
+
+      // Machined CNC Cooling Fins with Silver Beveled Tops
+      for (let f = -6; f <= 6; f++) {
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.24, 0.032), hsMat);
+        fin.position.set(0, 0.15, f * 0.132);
+        fin.castShadow = true;
+        tagClickable(fin, 'heatsink');
+        heatsinkGroup.add(fin);
+
+        const finTip = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.012, 0.034), chamferSilverMat);
+        finTip.position.set(0, 0.275, f * 0.132);
+        heatsinkGroup.add(finTip);
+      }
+
+      // Twin Sintered Copper Heatpipes
+      [-0.25, 0.25].forEach(zShift => {
+        const pipeCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.3, 0.04, zShift - 0.35),
+          new THREE.Vector3(0.1, 0.04, zShift + 0.15),
+          new THREE.Vector3(1.55, 0.01, zShift + 0.35)
+        ]);
+        const pipeGeo = new THREE.TubeGeometry(pipeCurve, 24, 0.042, 12, false);
+        const pipeMesh = new THREE.Mesh(pipeGeo, copperMat);
+        tagClickable(pipeMesh, 'heatsink');
+        heatsinkGroup.add(pipeMesh);
+      });
+
+      // 6. FRONT PIANO-BLACK BEZEL & CURVED GLASS OLED TELEMETRY DISPLAY (#oled)
+      const pianoBlackMat = registerMaterial(
+        new THREE.MeshPhysicalMaterial({
+          color: 0x050810,
+          roughness: 0.06,
+          metalness: 0.25,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.05
+        }),
+        0x050810, 0.2, false
+      );
+      const frontBezel = new THREE.Mesh(new THREE.BoxGeometry(4.84, 0.64, 0.16), pianoBlackMat);
+      frontBezel.position.set(0, 0.61, 1.92);
+      frontBezel.castShadow = true;
+      routerRootGroup.add(frontBezel);
+
+      // Machined Chrome Frame around Front OLED Display
+      const oledFrame = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.48, 0.04), chamferSilverMat);
+      oledFrame.position.set(0, 0.61, 1.995);
+      routerRootGroup.add(oledFrame);
+
+      // Dynamic Canvas Texture for Front OLED Screen
+      oledCanvas = document.createElement('canvas');
+      oledCanvas.width = 512;
+      oledCanvas.height = 128;
+      oledCtx = oledCanvas.getContext('2d');
+      oledTexture = new THREE.CanvasTexture(oledCanvas);
+      oledTexture.anisotropy = 8;
+
+      const oledMat = new THREE.MeshBasicMaterial({ map: oledTexture });
+      oledMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.94, 0.42), oledMat);
+      oledMesh.position.set(0, 0.61, 2.018);
+      tagClickable(oledMesh, 'oled');
+      routerRootGroup.add(oledMesh);
+
+      // Glossy Protective Glass Cover over OLED
+      const oledGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        roughness: 0.04,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.18,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.03
+      });
+      const oledGlassCover = new THREE.Mesh(new THREE.PlaneGeometry(1.98, 0.44), oledGlassMat);
+      oledGlassCover.position.set(0, 0.61, 2.024);
+      routerRootGroup.add(oledGlassCover);
+
+      // 7. REAR 10G WAN, 2.5G PoE+ LAN, USB-C CONSOLE & DC POWER PORTS (#ports)
+      portsGroup = new THREE.Group();
+      portsGroup.position.set(0, 0.61, -1.92);
+      routerRootGroup.add(portsGroup);
+
+      const rearPlate = new THREE.Mesh(new THREE.BoxGeometry(4.84, 0.64, 0.16), baseMat);
+      portsGroup.add(rearPlate);
+
+      const portCageMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0xe2e8f0,
+          map: brushedSilver.map,
+          roughness: 0.18,
+          metalness: 0.95
+        }),
+        0xe2e8f0, 0.62, true
+      );
+      const portDarkInteriorMat = new THREE.MeshStandardMaterial({ color: 0x050810, roughness: 0.6, metalness: 0.3 });
+      const wanAccentMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
+      const lanAccentMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+
+      // 10G WAN RJ45 + 10G SFP+ Optical Cage
+      for (let w = 0; w < 2; w++) {
+        const px = -1.75 + w * 0.56;
+        const cage = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.34, 0.28), portCageMat);
+        cage.position.set(px, 0.02, -0.06);
+        tagClickable(cage, 'ports');
+        portsGroup.add(cage);
+
+        const cavity = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.24, 0.04), portDarkInteriorMat);
+        cavity.position.set(px, 0.02, -0.19);
+        portsGroup.add(cavity);
+
+        // Internal gold contact pins
+        for (let p = -3; p <= 3; p++) {
+          const pin = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.08, 0.02), goldMat);
+          pin.position.set(px + p * 0.04, -0.04, -0.2);
+          portsGroup.add(pin);
+        }
+
+        const led = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.04, 0.02), wanAccentMat);
+        led.position.set(px, 0.22, -0.2);
+        portsGroup.add(led);
+      }
+
+      // 4x 2.5G PoE+ LAN Ports
+      for (let l = 0; l < 4; l++) {
+        const px = -0.35 + l * 0.48;
+        const cage = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.32, 0.28), portCageMat);
+        cage.position.set(px, 0.02, -0.06);
+        tagClickable(cage, 'ports');
+        portsGroup.add(cage);
+
+        const cavity = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.22, 0.04), portDarkInteriorMat);
+        cavity.position.set(px, 0.02, -0.19);
+        portsGroup.add(cavity);
+
+        const led = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 0.02), lanAccentMat);
+        led.position.set(px, 0.21, -0.2);
+        portsGroup.add(led);
+      }
+
+      // USB-C Management Console Port & Gold-Plated DC Barrel Jack
+      const usbcCage = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.11, 0.22), portCageMat);
+      usbcCage.position.set(1.58, 0.02, -0.06);
+      tagClickable(usbcCage, 'ports');
+      portsGroup.add(usbcCage);
+
+      const dcJack = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.24, 20), goldMat);
+      dcJack.rotation.x = Math.PI / 2;
+      dcJack.position.set(1.98, 0.02, -0.06);
+      tagClickable(dcJack, 'ports');
+      portsGroup.add(dcJack);
+
+      // 8. 6x ARTICULATED WI-FI 7 MLO AERO-BLADE ANTENNAS WITH GOLD SMA BASES (#antennas)
+      antennasGroup = new THREE.Group();
+      routerRootGroup.add(antennasGroup);
+
+      const antCarbonMat = registerMaterial(
+        new THREE.MeshPhysicalMaterial({
+          color: 0x111827,
+          map: carbonWeaveMap,
+          roughness: 0.25,
+          metalness: 0.45,
+          clearcoat: 0.75,
+          clearcoatRoughness: 0.12
+        }),
+        0x111827, 0.22, false
+      );
+      const antSpineGlossMat = registerMaterial(
+        new THREE.MeshPhysicalMaterial({
+          color: 0x050810,
+          roughness: 0.06,
+          metalness: 0.3,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.05
+        }),
+        0x050810, 0.22, false
+      );
+      const antTipMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0x00e5ff,
+          emissive: 0x00a3cc,
+          emissiveIntensity: 0.85,
+          roughness: 0.15
+        }),
+        0x00e5ff, 0.25, false
+      );
+
+      const antXPositions = [-2.05, -1.23, -0.41, 0.41, 1.23, 2.05];
+      antXPositions.forEach((ax, idx) => {
+        const antUnit = new THREE.Group();
+        antUnit.position.set(ax, 0.84, -1.86);
+
+        // Gold-Plated Knurled Brass SMA Connector Base
+        const smaBase = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.14, 0.16, 18), goldMat);
+        smaBase.position.y = 0.06;
+        tagClickable(smaBase, 'antennas');
+        antUnit.add(smaBase);
+
+        // Articulated Swivel Hinge
+        const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.26, 16), antSpineGlossMat);
+        hinge.position.y = 0.18;
+        hinge.rotation.z = Math.PI / 2;
+        tagClickable(hinge, 'antennas');
+        antUnit.add(hinge);
+
+        // Aero-Blade Pivot Group
+        const bladePivot = new THREE.Group();
+        bladePivot.position.y = 0.18;
+        bladePivot.rotation.x = -0.14;
+        bladePivot.rotation.z = (idx - 2.5) * -0.042;
+        antUnit.add(bladePivot);
+
+        // Main Carbon-Weave Aero Blade
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.11, 2.48, 0.27), antCarbonMat);
+        blade.position.set(0, 1.24, -0.04);
+        blade.castShadow = true;
+        tagClickable(blade, 'antennas');
+        bladePivot.add(blade);
+
+        // Glossy Piano-Black Rear Spine
+        const spine = new THREE.Mesh(new THREE.BoxGeometry(0.125, 2.48, 0.08), antSpineGlossMat);
+        spine.position.set(0, 1.24, -0.15);
+        tagClickable(spine, 'antennas');
+        bladePivot.add(spine);
+
+        // Translucent Cyan/Emerald MLO Light-Pipe Accent
+        const strip = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.52, 0.28), antTipMat);
+        strip.position.set(0, 2.15, -0.04);
+        bladePivot.add(strip);
+
+        antennasGroup.add(antUnit);
+      });
+
+      // 9. PHYSICAL HARDWARE VPN KILL-SWITCH ON RIGHT SIDE (#killswitch)
+      const ksHousing = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.3, 0.68), chamferSilverMat);
+      ksHousing.position.set(2.43, 0.61, 0.8);
+      tagClickable(ksHousing, 'killswitch');
+      routerRootGroup.add(ksHousing);
+
+      const ksSlot = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.18, 0.54), pianoBlackMat);
+      ksSlot.position.set(2.49, 0.61, 0.8);
+      routerRootGroup.add(ksSlot);
+
+      const ksLeverMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf43f5e,
+        roughness: 0.18,
+        metalness: 0.4,
+        clearcoat: 0.9
+      });
+      killSwitchLever = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 0.24), ksLeverMat);
+      killSwitchLever.position.set(2.52, 0.61, 0.68);
+      tagClickable(killSwitchLever, 'killswitch');
+      routerRootGroup.add(killSwitchLever);
+
+      const ksLedMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+      killSwitchLed = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), ksLedMat);
+      killSwitchLed.position.set(2.48, 0.81, 0.8);
+      routerRootGroup.add(killSwitchLed);
+
+      // 10. TOP LID COVER (CNC Brushed Frame + Glossy Clearcoat Carbon/Acrylic Window + Laser Brand Plaque)
+      topLidGroup = new THREE.Group();
+      topLidGroup.position.set(0, 0.98, 0);
+      routerRootGroup.add(topLidGroup);
+
+      const lidFrameMat = registerMaterial(
+        new THREE.MeshStandardMaterial({
+          color: 0x1e293b,
+          map: brushedTitanium.map,
+          roughness: 0.22,
+          metalness: 0.92
+        }),
+        0x1e293b, 0.3, true
+      );
+
+      // Glossy clearcoat tinted glass window
+      const lidGlassMat = registerMaterial(
+        new THREE.MeshPhysicalMaterial({
+          color: 0x09111e,
+          map: carbonWeaveMap,
+          roughness: 0.06,
+          metalness: 0.15,
+          transparent: true,
+          opacity: 0.72,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.05
+        }),
+        0x09111e, 0.32, false
+      );
+
+      const lidOuter = new THREE.Mesh(new THREE.BoxGeometry(4.86, 0.1, 3.86), lidFrameMat);
+      lidOuter.castShadow = true;
+      topLidGroup.add(lidOuter);
+
+      // Machined Silver Top Chamfer Perimeter
+      const lidSilverTrim = new THREE.Mesh(new THREE.BoxGeometry(4.88, 0.025, 3.88), chamferSilverMat);
+      lidSilverTrim.position.y = 0.055;
+      topLidGroup.add(lidSilverTrim);
+
+      // Glossy Smoked Clearcoat Window
+      const lidWindow = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.115, 3.05), lidGlassMat);
+      topLidGroup.add(lidWindow);
+
+      // Laser-Etched Brand Plaque on Front Lip of Top Lid
+      const brandPlaqueTex = createBrandPlaqueTexture();
+      const brandPlaqueMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        map: brandPlaqueTex,
+        roughness: 0.18,
+        metalness: 0.8
+      });
+      const brandPlaque = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.015, 0.32), brandPlaqueMat);
+      brandPlaque.position.set(0, 0.065, 1.68);
+      topLidGroup.add(brandPlaque);
+
+      // CNC Machined Ventilation Louvers over Heatsink
+      for (let v = -5; v <= 5; v++) {
+        const louver = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.125, 0.045), chamferSilverMat);
+        louver.position.set(-0.85, 0.01, v * 0.21);
+        topLidGroup.add(louver);
+      }
+
+      updateOledTexture();
+    }
+
+    function buildExplodedGuideLines() {
+      explodedGuidesGroup = new THREE.Group();
+      explodedGuidesGroup.visible = false;
+      routerRootGroup.add(explodedGuidesGroup);
+
+      const lineMat = new THREE.LineDashedMaterial({
+        color: 0x00e5ff,
+        dashSize: 0.15,
+        gapSize: 0.1,
+        transparent: true,
+        opacity: 0.55
+      });
+
+      // Vertical alignment guide pillars at corners & component centers
+      [
+        [-2.1, -1.6], [2.1, -1.6], [-2.1, 1.6], [2.1, 1.6],
+        [-0.35, -0.22], [1.25, 0.22]
+      ].forEach(([gx, gz]) => {
+        const pts = [new THREE.Vector3(gx, 0.25, gz), new THREE.Vector3(gx, 4.2, gz)];
+        const geo = new THREE.BufferGeometry().setFromPoints(pts);
+        const line = new THREE.Line(geo, lineMat);
+        line.computeLineDistances();
+        explodedGuidesGroup.add(line);
+      });
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 5. LIVE OLED DISPLAY TEXTURE RENDERER                                 */
+    /* --------------------------------------------------------------------- */
+    function updateOledTexture() {
+      if (!oledCtx) return;
+      const ctx = oledCtx;
+      ctx.fillStyle = '#030712';
+      ctx.fillRect(0, 0, 512, 128);
+
+      // Border frame
+      const isAlert = state.killSwitchEngaged || state.packetScenario === 'ddos' || state.raidSlotAFailed;
+      ctx.strokeStyle = isAlert ? '#f43f5e' : '#00e5ff';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(4, 4, 504, 120);
+
+      // Header text
+      ctx.fillStyle = isAlert ? '#fb7185' : '#38bdf8';
+      ctx.font = 'bold 20px "JetBrains Mono", monospace';
+      ctx.fillText('AURA-GUARD W7-PRO', 20, 34);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '16px "JetBrains Mono", monospace';
+      ctx.fillText('WI-FI 7 MLO // 10G IPS', 280, 34);
+
+      // Dynamic Status Line
+      ctx.font = 'bold 24px "JetBrains Mono", monospace';
+      if (state.killSwitchEngaged) {
+        ctx.fillStyle = '#f43f5e';
+        ctx.fillText('⚠ KILL-SWITCH: WAN CUTOFF', 20, 74);
+      } else if (state.packetScenario === 'ddos') {
+        ctx.fillStyle = '#f43f5e';
+        ctx.fillText('🛡 IPS ALERT: DDoS BLOCKED', 20, 74);
+      } else if (state.packetScenario === 'nas') {
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('💾 NVMe RAID 1: SYNCING...', 20, 74);
+      } else {
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('● WAN: 9.4Gbps | VPN: OK', 20, 74);
+      }
+
+      // Bottom Telemetry
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '16px "JetBrains Mono", monospace';
+      const raidStr = state.raidSlotAFailed ? 'RAID1: DEGRADED' : 'RAID1: HEALTHY';
+      ctx.fillText(`NPU: 64°C   ${raidStr}`, 20, 108);
+
+      oledTexture.needsUpdate = true;
+
+      // Sync under-chassis light bar glow color
+      if (underglowBarMesh) {
+        underglowBarMesh.material.color.setHex(
+          state.killSwitchEngaged || state.packetScenario === 'ddos'
+            ? 0xf43f5e
+            : state.packetScenario === 'nas'
+              ? 0xf59e0b
+              : 0x00e5ff
+        );
+      }
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 6. 3D INTERNAL PACKET FLOW ANIMATION SYSTEM                           */
+    /* --------------------------------------------------------------------- */
+    const PACKET_PATHS = {
+      normal: [
+        // 10G WAN -> NPU -> Wi-Fi 7 Antennas
+        {
+          color: 0x00e5ff,
+          points: [
+            new THREE.Vector3(-1.3, 0.55, -2.2),
+            new THREE.Vector3(-1.3, 0.45, -1.2),
+            new THREE.Vector3(-0.35, 0.5, -0.65),
+            new THREE.Vector3(-0.35, 0.5, 0.15),
+            new THREE.Vector3(-1.25, 0.65, -1.6),
+            new THREE.Vector3(-1.25, 2.6, -1.95)
+          ]
+        },
+        {
+          color: 0x10b981,
+          points: [
+            new THREE.Vector3(-1.0, 0.55, -2.2),
+            new THREE.Vector3(-0.35, 0.5, -0.65),
+            new THREE.Vector3(0.45, 0.65, -1.6),
+            new THREE.Vector3(0.45, 2.6, -1.95)
+          ]
+        }
+      ],
+      ddos: [
+        // Malicious Red Packets stopped & exploded at NPU IPS Engine
+        {
+          color: 0xf43f5e,
+          stopAtMiddle: true,
+          points: [
+            new THREE.Vector3(-1.55, 0.55, -2.4),
+            new THREE.Vector3(-1.1, 0.48, -1.4),
+            new THREE.Vector3(-0.35, 0.52, -0.65)
+          ]
+        },
+        {
+          color: 0xfb7185,
+          stopAtMiddle: true,
+          points: [
+            new THREE.Vector3(-1.0, 0.55, -2.4),
+            new THREE.Vector3(-0.7, 0.48, -1.4),
+            new THREE.Vector3(-0.35, 0.52, -0.65)
+          ]
+        }
+      ],
+      nas: [
+        // LAN/Wi-Fi -> SoC AES-256 Encryption -> Dual M.2 NVMe Slot A & B
+        {
+          color: 0xf59e0b,
+          points: [
+            new THREE.Vector3(0.3, 0.55, -2.1),
+            new THREE.Vector3(-0.35, 0.5, 0.15),
+            new THREE.Vector3(0.8, 0.52, 0.2),
+            new THREE.Vector3(0.8, 0.52, 0.9)
+          ]
+        },
+        {
+          color: 0x38bdf8,
+          points: [
+            new THREE.Vector3(0.8, 0.55, -2.1),
+            new THREE.Vector3(-0.35, 0.5, 0.15),
+            new THREE.Vector3(1.7, 0.52, 0.2),
+            new THREE.Vector3(1.7, 0.52, 0.9)
+          ]
+        }
+      ],
+      killswitch: [
+        // Blocked at Hardware Kill-Switch Gate while Local NAS stays green
+        {
+          color: 0xf43f5e,
+          stopAtMiddle: true,
+          points: [
+            new THREE.Vector3(-0.35, 0.5, 0.15),
+            new THREE.Vector3(1.2, 0.55, 0.6),
+            new THREE.Vector3(2.35, 0.55, 0.8)
+          ]
+        },
+        {
+          color: 0x10b981,
+          points: [
+            new THREE.Vector3(0.2, 0.55, -1.8),
+            new THREE.Vector3(0.8, 0.52, 0.2),
+            new THREE.Vector3(1.7, 0.52, 0.2)
+          ]
+        }
+      ]
+    };
+
+    function buildPacketParticles() {
+      // Clear existing
+      packetMeshes.forEach(p => scene.remove(p.mesh));
+      packetMeshes = [];
+
+      const paths = PACKET_PATHS[state.packetScenario] || PACKET_PATHS.normal;
+      paths.forEach((pathObj, pIdx) => {
+        const curve = new THREE.CatmullRomCurve3(pathObj.points);
+        const count = 6;
+        for (let i = 0; i < count; i++) {
+          const geo = new THREE.SphereGeometry(0.075, 10, 10);
+          const mat = new THREE.MeshBasicMaterial({ color: pathObj.color });
+          const mesh = new THREE.Mesh(geo, mat);
+          scene.add(mesh);
+          packetMeshes.push({
+            mesh,
+            curve,
+            progress: i / count,
+            speed: pathObj.stopAtMiddle ? 0.011 : 0.0085,
+            stopAtMiddle: !!pathObj.stopAtMiddle
+          });
+        }
+      });
+    }
+
+    function updatePacketParticles() {
+      packetMeshes.forEach(p => {
+        p.progress += p.speed;
+        if (p.progress > 1) {
+          p.progress = 0;
+        }
+        const pos = p.curve.getPointAt(p.progress);
+        p.mesh.position.copy(pos);
+
+        if (p.stopAtMiddle && p.progress > 0.82) {
+          // Pulse red and shrink as packet is dropped by IPS or Kill-Switch
+          const scale = Math.max(0.1, (1 - p.progress) * 8);
+          p.mesh.scale.set(scale, scale, scale);
+        } else {
+          p.mesh.scale.set(1, 1, 1);
+        }
+      });
+    }
+
+
+    /* --------------------------------------------------------------------- */
+    /* 7. HOTSPOT OVERLAY PINS & 3D RAYCASTING                               */
+    /* --------------------------------------------------------------------- */
+    function buildHotspotPins() {
+      const overlay = document.getElementById('hotspot-overlay');
+      overlay.innerHTML = '';
+      hotspotElements = {};
+
+      COMPONENTS_DATA.forEach(comp => {
+        const btn = document.createElement('button');
+        btn.className = 'hotspot-pin group flex items-center gap-1.5 cursor-pointer';
+        btn.innerHTML = `
+          <span class="relative flex h-6 w-6 items-center justify-center">
+            <span class="hotspot-pulse absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+            <span id="pin-dot-${comp.id}" class="relative inline-flex rounded-full h-5 w-5 bg-slate-950 border-2 border-cyan-400 text-[10px] font-mono font-bold text-cyan-300 items-center justify-center shadow-lg">
+              ${comp.num}
+            </span>
+          </span>
+          <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-slate-950/90 border border-slate-700/90 text-[11px] font-medium text-slate-200 whitespace-nowrap shadow-md group-hover:border-cyan-400 group-hover:text-cyan-300">
+            ${comp.shortName}
+          </span>
+        `;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          selectComponent(comp.id, true);
+        };
+        overlay.appendChild(btn);
+        hotspotElements[comp.id] = {
+          el: btn,
+          localPos: new THREE.Vector3(comp.pinOffset.x, comp.pinOffset.y, comp.pinOffset.z)
+        };
+      });
+    }
+
+    function updateHotspotPositions() {
+      const overlay = document.getElementById('hotspot-overlay');
+      if (!state.showHotspots) {
+        overlay.style.display = 'none';
+        return;
+      }
+      overlay.style.display = 'block';
+
+      const container = document.getElementById('three-container');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      COMPONENTS_DATA.forEach(comp => {
+        const item = hotspotElements[comp.id];
+        if (!item) return;
+
+        // Adjust pin vertical height slightly when exploded
+        const worldPos = item.localPos.clone();
+        if (state.assemblyMode === 'exploded') {
+          if (comp.id === 'antennas') worldPos.y += 0.9;
+          if (comp.id === 'heatsink') worldPos.y += 1.45;
+          if (comp.id === 'pcb' || comp.id === 'soc' || comp.id === 'nvme') worldPos.y += 0.55;
+        }
+
+        worldPos.project(camera);
+        const x = (worldPos.x * 0.5 + 0.5) * width;
+        const y = (-(worldPos.y * 0.5) + 0.5) * height;
+
+        if (worldPos.z > 1 || x < 0 || x > width || y < 0 || y > height) {
+          item.el.style.opacity = '0';
+          item.el.style.pointerEvents = 'none';
+        } else {
+          item.el.style.opacity = '1';
+          item.el.style.pointerEvents = 'auto';
+          item.el.style.left = `${x}px`;
+          item.el.style.top = `${y}px`;
+        }
+      });
+    }
+
+    function onCanvasPointerDown(event) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(mouse, camera);
+      const intersects = raycaster.intersectObjects(clickableMeshes, false);
+      if (intersects.length > 0) {
+        const compId = intersects[0].object.userData.componentId;
+        if (compId) {
+          selectComponent(compId, false);
+        }
+      }
+    }
+
+    function onCanvasPointerMove(event) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(mouse, camera);
+      const intersects = raycaster.intersectObjects(clickableMeshes, false);
+      const newHoverId = intersects.length > 0 ? intersects[0].object.userData.componentId : null;
+
+      if (newHoverId !== hoveredComponentId) {
+        hoveredComponentId = newHoverId;
+        renderer.domElement.style.cursor = hoveredComponentId ? 'pointer' : 'grab';
+      }
+    }
+
+
+    /* --------------------------------------------------------------------- */
+    /* 8. ASSEMBLY MODES, SHADER MODES & CAMERA INTERPOLATION                */
+    /* --------------------------------------------------------------------- */
+    function setAssemblyMode(mode) {
+      state.assemblyMode = mode;
+
+      if (explodedGuidesGroup) {
+        explodedGuidesGroup.visible = (mode === 'exploded');
+      }
+
+      // Update UI buttons
+      ['assembled', 'open', 'exploded'].forEach(m => {
+        const btn = document.getElementById(`asm-${m}`);
+        if (m === mode) {
+          btn.className = 'asm-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-cyan-500 text-slate-950 shadow transition cursor-pointer';
+        } else {
+          btn.className = 'asm-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer';
+        }
+      });
+    }
+
+    function setMaterialMode(mode) {
+      state.materialMode = mode;
+
+      ['pbr', 'xray', 'thermal'].forEach(m => {
+        const btn = document.getElementById(`mat-${m}`);
+        if (m === mode) {
+          btn.className = 'mat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 text-cyan-300 border border-cyan-500/40 transition cursor-pointer';
+        } else {
+          btn.className = 'mat-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer';
+        }
+      });
+
+      const thermalLegend = document.getElementById('thermal-legend');
+      if (mode === 'thermal') {
+        thermalLegend.classList.remove('hidden');
+      } else {
+        thermalLegend.classList.add('hidden');
+      }
+
+      trackedMaterials.forEach(item => {
+        const m = item.mat;
+        if (mode === 'pbr') {
+          m.color.copy(item.baseColor);
+          if (m.emissive) m.emissive.copy(item.baseEmissive);
+          if (m.emissiveIntensity !== undefined) m.emissiveIntensity = item.baseEmissiveIntensity;
+          if (m.wireframe !== undefined) m.wireframe = false;
+          if (m.roughness !== undefined) m.roughness = item.baseRoughness;
+          if (m.metalness !== undefined) m.metalness = item.baseMetalness;
+          if (m.clearcoat !== undefined) m.clearcoat = item.baseClearcoat;
+          m.transparent = item.baseTransparent;
+          m.opacity = item.baseOpacity;
+        } else if (mode === 'xray') {
+          m.color.setHex(0x00e5ff);
+          if (m.wireframe !== undefined) m.wireframe = true;
+          m.transparent = true;
+          m.opacity = 0.35;
+        } else if (mode === 'thermal') {
+          m.color.copy(getThermalColor(item.thermalScore));
+          if (m.wireframe !== undefined) m.wireframe = false;
+          if (m.roughness !== undefined) m.roughness = 0.45;
+          if (m.metalness !== undefined) m.metalness = 0.15;
+          m.transparent = item.baseTransparent;
+          m.opacity = item.baseOpacity;
+        }
+        m.needsUpdate = true;
+      });
+    }
+
+    function toggleHotspots() {
+      state.showHotspots = !state.showHotspots;
+      const btn = document.getElementById('btn-toggle-pins');
+      btn.querySelector('span').textContent = `ป้ายจุดชี้ 3D: ${state.showHotspots ? 'เปิด' : 'ปิด'}`;
+    }
+
+    function resetCameraView() {
+      cameraAnim = {
+        pos: new THREE.Vector3(4.8, 4.4, 6.6),
+        target: new THREE.Vector3(0, 0.65, 0)
+      };
+    }
+
+    function focusCameraPreset(preset) {
+      if (preset === 'front') {
+        cameraAnim = { pos: new THREE.Vector3(0, 1.5, 6.4), target: new THREE.Vector3(0, 0.55, 1.8) };
+      } else if (preset === 'top') {
+        setAssemblyMode('open');
+        cameraAnim = { pos: new THREE.Vector3(0, 6.8, 2.8), target: new THREE.Vector3(0, 0.4, 0) };
+      } else if (preset === 'rear') {
+        cameraAnim = { pos: new THREE.Vector3(0, 2.2, -6.5), target: new THREE.Vector3(0, 0.55, -1.8) };
+      }
+    }
+
+    function animateThree() {
+      requestAnimationFrame(animateThree);
+
+      // Smoothly interpolate Assembly Positions (Assembled / Open-Lid / Exploded)
+      if (topLidGroup && heatsinkGroup && pcbGroup && antennasGroup) {
+        let targetLidY = 0.98;
+        let targetLidZ = 0;
+        let targetLidOpacity = 0.72;
+        let targetHeatsinkY = 0.64;
+        let targetPcbY = 0.34;
+        let targetAntY = 0;
+
+        if (state.assemblyMode === 'open') {
+          targetLidY = 3.15;
+          targetLidZ = -0.35;
+          targetLidOpacity = 0.14;
+        } else if (state.assemblyMode === 'exploded') {
+          targetLidY = 4.25;
+          targetLidZ = 0;
+          targetLidOpacity = 0.32;
+          targetHeatsinkY = 2.15;
+          targetPcbY = 0.88;
+          targetAntY = 0.85;
+        }
+
+        topLidGroup.position.y += (targetLidY - topLidGroup.position.y) * 0.08;
+        topLidGroup.position.z += (targetLidZ - topLidGroup.position.z) * 0.08;
+        heatsinkGroup.position.y += (targetHeatsinkY - heatsinkGroup.position.y) * 0.08;
+        pcbGroup.position.y += (targetPcbY - pcbGroup.position.y) * 0.08;
+        antennasGroup.position.y += (targetAntY - antennasGroup.position.y) * 0.08;
+
+        if (state.materialMode === 'pbr' && topLidGroup.children[2]) {
+          topLidGroup.children[2].material.opacity += (targetLidOpacity - topLidGroup.children[2].material.opacity) * 0.08;
+        }
+      }
+
+      // Smoothly animate Hardware Kill-Switch lever
+      if (killSwitchLever) {
+        const targetZ = state.killSwitchEngaged ? 0.92 : 0.68;
+        killSwitchLever.position.z += (targetZ - killSwitchLever.position.z) * 0.15;
+      }
+
+      // Smoothly interpolate camera preset transitions
+      if (cameraAnim) {
+        camera.position.lerp(cameraAnim.pos, 0.08);
+        controls.target.lerp(cameraAnim.target, 0.08);
+        if (camera.position.distanceTo(cameraAnim.pos) < 0.06) {
+          cameraAnim = null;
+        }
+      }
+
+      updatePacketParticles();
+      controls.update();
+      renderer.render(scene, camera);
+      updateHotspotPositions();
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('three-container');
+      if (!container || !renderer || !camera) return;
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    }
+
+
+    /* --------------------------------------------------------------------- */
+    /* 9. COMPONENT INSPECTOR & SCENARIO INTERACTION LOGIC                   */
+    /* --------------------------------------------------------------------- */
+    function renderComponentSelector() {
+      const listEl = document.getElementById('component-selector-list');
+      listEl.innerHTML = '';
+
+      COMPONENTS_DATA.forEach(comp => {
+        const isSelected = comp.id === state.selectedComponentId;
+        const btn = document.createElement('button');
+        btn.className = isSelected
+          ? 'text-left p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/60 text-white transition cursor-pointer'
+          : 'text-left p-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-slate-800 text-slate-300 transition cursor-pointer';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-mono ${isSelected ? 'text-cyan-300 font-bold' : 'text-slate-500'}">#${comp.num}</span>
+            <span class="text-[10px] font-mono text-amber-400/90">${comp.temp}</span>
+          </div>
+          <div class="text-xs font-semibold truncate mt-0.5">${comp.shortName}</div>
+        `;
+        btn.onclick = () => selectComponent(comp.id, true);
+        listEl.appendChild(btn);
+      });
+    }
+
+    function selectComponent(compId, moveCamera = true) {
+      state.selectedComponentId = compId;
+      const comp = COMPONENTS_DATA.find(c => c.id === compId);
+      if (!comp) return;
+
+      renderComponentSelector();
+
+      // Highlight selected hotspot dot
+      COMPONENTS_DATA.forEach(c => {
+        const dot = document.getElementById(`pin-dot-${c.id}`);
+        if (dot) {
+          if (c.id === compId) {
+            dot.className = 'relative inline-flex rounded-full h-6 w-6 bg-cyan-400 border-2 border-white text-[11px] font-mono font-bold text-slate-950 items-center justify-center shadow-neon-cyan';
+          } else {
+            dot.className = 'relative inline-flex rounded-full h-5 w-5 bg-slate-950 border-2 border-cyan-400 text-[10px] font-mono font-bold text-cyan-300 items-center justify-center shadow-lg';
+          }
+        }
+      });
+
+      // Populate Inspector Panel
+      document.getElementById('insp-badge').textContent = `MODULE ${comp.num} / 08`;
+      document.getElementById('insp-temp').textContent = `TEMP: ${comp.temp}`;
+      document.getElementById('insp-title-th').textContent = comp.titleTh;
+      document.getElementById('insp-title-en').textContent = comp.titleEn;
+      document.getElementById('insp-desc').textContent = comp.desc;
+      document.getElementById('insp-security-note').textContent = comp.securityNote;
+      document.getElementById('insp-special-action-btn').textContent = comp.specialLabel;
+
+      const specsList = document.getElementById('insp-specs-list');
+      specsList.innerHTML = comp.specs.map(([k, v]) => `
+        <div class="flex justify-between gap-2 py-1 px-2.5 rounded-lg bg-slate-950/80 border border-slate-800/80">
+          <span class="text-slate-400">${k}:</span>
+          <span class="text-slate-200 font-mono text-right">${v}</span>
+        </div>
+      `).join('');
+
+      // Auto open lid if internal part selected
+      if (comp.requiresOpen && state.assemblyMode === 'assembled') {
+        setAssemblyMode('open');
+      }
+
+      if (moveCamera && comp.cameraPos) {
+        cameraAnim = {
+          pos: new THREE.Vector3(comp.cameraPos.x, comp.cameraPos.y, comp.cameraPos.z),
+          target: new THREE.Vector3(comp.cameraTarget.x, comp.cameraTarget.y, comp.cameraTarget.z)
+        };
+      }
+    }
+
+    function cycleComponent(delta) {
+      const idx = COMPONENTS_DATA.findIndex(c => c.id === state.selectedComponentId);
+      const nextIdx = (idx + delta + COMPONENTS_DATA.length) % COMPONENTS_DATA.length;
+      selectComponent(COMPONENTS_DATA[nextIdx].id, true);
+    }
+
+    function triggerComponentSpecialAction() {
+      const id = state.selectedComponentId;
+      if (id === 'killswitch') {
+        toggleKillSwitch();
+      } else if (id === 'pcb') {
+        setMaterialMode(state.materialMode === 'xray' ? 'pbr' : 'xray');
+      } else if (id === 'heatsink') {
+        setMaterialMode(state.materialMode === 'thermal' ? 'pbr' : 'thermal');
+      } else if (id === 'oled' || id === 'soc') {
+        setPacketScenario('ddos');
+      } else if (id === 'nvme') {
+        setPacketScenario('nas');
+      } else {
+        setAssemblyMode(state.assemblyMode === 'exploded' ? 'assembled' : 'exploded');
+      }
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 10. 4 PACKET FLOW SCENARIOS & HARDWARE KILL-SWITCH                    */
+    /* --------------------------------------------------------------------- */
+    const SCENARIO_INFO = {
+      normal: {
+        badge: 'FLOW: WI-FI 7 MLO ACTIVE',
+        badgeClass: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300',
+        title: 'เส้นทางข้อมูล: การรับ-ส่งความเร็วสูงผ่าน Wi-Fi 7 Multi-Link Operation (MLO)',
+        desc: 'ข้อมูลขาเข้าจากพอร์ต 10G WAN วิ่งผ่านวงจรตรวจสอบความปลอดภัย IPS NPU แบบ Zero-Copy และกระจายออกทางเสาอากาศ Wi-Fi 7 ทั้งย่าน 6GHz และ 5GHz พร้อมกัน (Aggregated 9.4 Gbps)',
+        speed: '9.42 Gbps',
+        action: 'PASS / CLEAN',
+        actionClass: 'text-emerald-400 font-bold'
+      },
+      ddos: {
+        badge: 'ALERT: IPS BLOCKING ATTACK',
+        badgeClass: 'bg-rose-500/20 border-rose-500/40 text-rose-300',
+        title: 'การสกัดกั้นภัยคุกคาม: ชิป Hardware IPS NPU บล็อกแพ็กเก็ต DDoS / Exploit',
+        desc: 'ตรวจพบทราฟฟิกโจมตี SYN Flood และช่องโหว่จาก IP ภายนอก ชิป NPU ทำการ Drop แพ็กเก็ตสีแดงทิ้งทันทีภายใน 0.04ms ก่อนที่ข้อมูลจะหลุดเข้าสู่เสา Wi-Fi หรือพอร์ต LAN',
+        speed: '1.8M pkt/s DROPPED',
+        action: 'IPS DROP (BLOCKED)',
+        actionClass: 'text-rose-400 font-bold'
+      },
+      nas: {
+        badge: 'NAS: AES-256 RAID 1 MIRROR',
+        badgeClass: 'bg-amber-500/20 border-amber-500/40 text-amber-300',
+        title: 'การสำรองข้อมูลส่วนตัว: เข้ารหัส AES-256-XTS ลง Dual M.2 NVMe RAID 1',
+        desc: 'อุปกรณ์ในบ้านส่งไฟล์สำรองผ่าน SMB3 เข้าสู่ชิป Crypto Engine เพื่อเข้ารหัส แล้วเขียนข้อมูลคู่ขนานลงใน SSD NVMe Slot A และ Slot B พร้อมกันด้วยความเร็ว 3.4 GB/s',
+        speed: '3,450 MB/s',
+        action: 'ENCRYPTED MIRROR',
+        actionClass: 'text-amber-300 font-bold'
+      },
+      killswitch: {
+        badge: 'LOCKDOWN: HW KILL-SWITCH ON',
+        badgeClass: 'bg-violet-500/20 border-violet-500/40 text-violet-300',
+        title: 'โหมดตัดการเชื่อมต่อฉุกเฉิน: ปุ่ม Hardware VPN Kill-Switch ทำงาน',
+        desc: 'เมื่อกดสวิตช์ฮาร์ดแวร์ด้านข้างหรือเมื่ออุโมงค์ WireGuard VPN หลุด วงจรจะตัดทราฟฟิกออกสู่ WAN ทั้งหมด (เส้นสีแดง) แต่เครือข่ายภายในบ้านและ Dual NVMe NAS (เส้นสีเขียว) ยังใช้งานได้ตามปกติ',
+        speed: '0.00 Mbps (WAN CUT)',
+        action: 'AIR-GAP ISOLATED',
+        actionClass: 'text-rose-400 font-bold'
+      }
+    };
+
+    function setPacketScenario(scenKey) {
+      state.packetScenario = scenKey;
+
+      // Sync killswitch state if killswitch scenario selected
+      if (scenKey === 'killswitch' && !state.killSwitchEngaged) {
+        state.killSwitchEngaged = true;
+        syncKillSwitchUI();
+      } else if (scenKey !== 'killswitch' && state.killSwitchEngaged) {
+        state.killSwitchEngaged = false;
+        syncKillSwitchUI();
+      }
+
+      // Open top lid automatically so user sees internal trace flow clearly
+      if (state.assemblyMode === 'assembled') {
+        setAssemblyMode('open');
+      }
+
+      ['normal', 'ddos', 'nas', 'killswitch'].forEach(k => {
+        const btn = document.getElementById(`scen-${k}`);
+        if (k === scenKey) {
+          btn.className = 'scen-btn text-left p-3 rounded-xl bg-cyan-500/15 border border-cyan-400/60 transition cursor-pointer';
+        } else {
+          btn.className = 'scen-btn text-left p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 transition cursor-pointer';
+        }
+      });
+
+      const info = SCENARIO_INFO[scenKey];
+      const badge = document.getElementById('packet-live-badge');
+      badge.textContent = info.badge;
+      badge.className = `px-3 py-1 rounded-full border text-xs font-mono ${info.badgeClass}`;
+
+      document.getElementById('scen-detail-title').textContent = info.title;
+      document.getElementById('scen-detail-desc').textContent = info.desc;
+      document.getElementById('scen-metric-speed').textContent = info.speed;
+      const actionEl = document.getElementById('scen-metric-action');
+      actionEl.textContent = info.action;
+      actionEl.className = info.actionClass;
+
+      buildPacketParticles();
+      updateOledTexture();
+      logSecurityAudit(`TELEMETRY: Switched 3D Packet Flow to [${scenKey.toUpperCase()}]`);
+    }
+
+    function toggleKillSwitch() {
+      state.killSwitchEngaged = !state.killSwitchEngaged;
+      syncKillSwitchUI();
+
+      if (state.killSwitchEngaged) {
+        setPacketScenario('killswitch');
+        logSecurityAudit('CRITICAL: Physical Hardware VPN Kill-Switch ENGAGED -> WAN Egress Severed!');
+      } else {
+        setPacketScenario('normal');
+        logSecurityAudit('RECOVERY: Hardware VPN Kill-Switch RELEASED -> WireGuard Tunnel Restored.');
+      }
+    }
+
+    function syncKillSwitchUI() {
+      const engaged = state.killSwitchEngaged;
+
+      // Update 3D LED
+      if (killSwitchLed) {
+        killSwitchLed.material.color.setHex(engaged ? 0xf43f5e : 0x10b981);
+      }
+
+      // Header Badge
+      const hBadge = document.getElementById('header-ks-badge');
+      const hDot = document.getElementById('header-ks-dot');
+      const hText = document.getElementById('header-ks-text');
+      if (engaged) {
+        hBadge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-mono transition cursor-pointer';
+        hDot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-ping';
+        hText.textContent = 'KILL-SWITCH: WAN LOCKED';
+      } else {
+        hBadge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono hover:bg-emerald-500/20 transition cursor-pointer';
+        hDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        hText.textContent = 'VPN TUNNEL: ACTIVE';
+      }
+
+      // Viewport Button
+      const vBtn = document.getElementById('viewport-ks-btn');
+      const vIcon = document.getElementById('viewport-ks-icon');
+      const vLabel = document.getElementById('viewport-ks-label');
+      if (engaged) {
+        vBtn.className = 'px-3.5 py-2 rounded-xl bg-rose-950/90 hover:bg-rose-900 border border-rose-500/60 backdrop-blur-md flex items-center gap-2.5 text-xs font-medium shadow-neon-rose transition cursor-pointer';
+        vIcon.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping';
+        vLabel.className = 'text-rose-300 font-semibold';
+        vLabel.textContent = 'ตัดเน็ตฉุกเฉิน (LOCKED)';
+      } else {
+        vBtn.className = 'px-3.5 py-2 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-emerald-500/40 backdrop-blur-md flex items-center gap-2.5 text-xs font-medium shadow-lg transition cursor-pointer';
+        vIcon.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-neon-emerald';
+        vLabel.className = 'text-emerald-300 font-semibold';
+        vLabel.textContent = 'ปกติ (VPN ทำงาน)';
+      }
+
+      // Security Card Button
+      const secBtn = document.getElementById('sec-card-ks-btn');
+      if (secBtn) {
+        secBtn.textContent = engaged ? 'TRIPPED' : 'ARMED';
+        secBtn.className = engaged
+          ? 'px-3 py-1.5 rounded-lg bg-rose-500/25 border border-rose-500/50 text-rose-300 text-xs font-mono shrink-0 cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono shrink-0 cursor-pointer';
+      }
+
+      updateOledTexture();
+    }
+
+
+    /* --------------------------------------------------------------------- */
+    /* 11. SECURITY MODULE & DUAL M.2 NVMe RAID 1 LAB LOGIC                  */
+    /* --------------------------------------------------------------------- */
+    function toggleSecurityFeature(name, enabled) {
+      logSecurityAudit(`CONFIG: ${name} set to [${enabled ? 'ENABLED' : 'BYPASSED'}]`);
+    }
+
+    function logSecurityAudit(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().split(' ')[0];
+      const el = document.getElementById('security-audit-line');
+      if (el) {
+        el.textContent = `[${ts}] ${msg}`;
+      }
+    }
+
+    function simulateRaidWrite() {
+      if (state.raidUsedGB < 1900) {
+        state.raidUsedGB += 50;
+      }
+      const pct = Math.min(100, Math.round((state.raidUsedGB / state.raidTotalGB) * 100));
+
+      if (!state.raidSlotAFailed) {
+        document.getElementById('slot-a-usage-text').textContent = `${state.raidUsedGB} GB / 2,000 GB`;
+        document.getElementById('slot-a-bar').style.width = `${pct}%`;
+        document.getElementById('slot-a-temp').textContent = '48°C';
+      }
+      document.getElementById('slot-b-usage-text').textContent = `${state.raidUsedGB} GB / 2,000 GB`;
+      document.getElementById('slot-b-bar').style.width = `${pct}%`;
+      document.getElementById('slot-b-temp').textContent = '49°C';
+
+      const msgEl = document.getElementById('raid-status-message');
+      if (state.raidSlotAFailed) {
+        msgEl.innerHTML = `⚠️ <strong class="text-amber-300">เขียนข้อมูลสำเร็จในโหมด Degraded:</strong> บันทึก +50 GB ลงใน Slot B เรียบร้อย (รวม ${state.raidUsedGB} GB) ข้อมูลปลอดภัยแต่ควรเปลี่ยน SSD Slot A เพื่อกู้คืนการทำ Mirroring`;
+      } else {
+        msgEl.innerHTML = `✅ <strong class="text-cyan-300">เขียนข้อมูลคู่ขนานสำเร็จ (+50 GB):</strong> เข้ารหัส AES-256-XTS และบันทึกลงทั้ง Slot A และ Slot B พร้อมกัน (รวม ${state.raidUsedGB} GB / 2,000 GB)`;
+      }
+
+      setPacketScenario('nas');
+      logSecurityAudit(`NVMe-RAID1: Encrypted 50GB snapshot committed (Total: ${state.raidUsedGB}GB)`);
+    }
+
+    function simulateDriveFailure() {
+      if (state.raidSlotAFailed) return;
+      state.raidSlotAFailed = true;
+
+      const cardA = document.getElementById('nvme-slot-a-card');
+      cardA.className = 'p-4 rounded-2xl bg-rose-950/30 border border-rose-500/60 transition-all';
+      document.getElementById('slot-a-status').className = 'text-xs font-mono text-rose-400 font-bold animate-pulse';
+      document.getElementById('slot-a-status').textContent = '✖ SMART ERROR / OFFLINE';
+      document.getElementById('slot-a-temp').textContent = '--°C';
+      document.getElementById('slot-a-health').className = 'text-rose-400';
+      document.getElementById('slot-a-health').textContent = 'FAILED (0%)';
+      document.getElementById('slot-a-bar').className = 'h-full bg-rose-500 transition-all duration-500';
+
+      const badge = document.getElementById('raid-overall-badge');
+      badge.className = 'px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-mono text-xs';
+      badge.textContent = 'ARRAY: DEGRADED (1 DRIVE)';
+
+      document.getElementById('btn-raid-rebuild').disabled = false;
+      document.getElementById('btn-raid-fail').disabled = true;
+
+      document.getElementById('raid-status-message').innerHTML = `🚨 <strong class="text-rose-300">แจ้งเตือน: ไดรฟ์ M.2 Slot A ขัดข้อง!</strong> แต่ข้อมูลทั้งหมด <span class="text-white font-semibold">${state.raidUsedGB} GB ยังอยู่ครบ 100% บน Slot B</span> ระบบเครือข่ายและ NAS ยังทำงานต่อเนื่องโดยไม่สะดุด กดปุ่ม "เปลี่ยน SSD & Rebuild RAID 1" เพื่อซ่อมแซม`;
+
+      updateOledTexture();
+      logSecurityAudit('STORAGE ALERT: M.2 Slot A failed! RAID 1 operating on Slot B with ZERO data loss.');
+    }
+
+    function rebuildRaidArray() {
+      if (!state.raidSlotAFailed) return;
+      const msgEl = document.getElementById('raid-status-message');
+      msgEl.innerHTML = `🔄 <strong class="text-amber-300">กำลังซิงค์ข้อมูล (Rebuilding RAID 1 Mirror)...</strong> คัดลอกข้อมูล ${state.raidUsedGB} GB จาก Slot B ไปยังไดรฟ์ใหม่ใน Slot A ผ่านบัส PCIe Gen4...`;
+
+      setTimeout(() => {
+        state.raidSlotAFailed = false;
+
+        const cardA = document.getElementById('nvme-slot-a-card');
+        cardA.className = 'p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/40 transition-all';
+        document.getElementById('slot-a-status').className = 'text-xs font-mono text-emerald-400 font-semibold';
+        document.getElementById('slot-a-status').textContent = '● ONLINE (NEW)';
+        document.getElementById('slot-a-temp').textContent = '42°C';
+        document.getElementById('slot-a-health').className = 'text-emerald-400';
+        document.getElementById('slot-a-health').textContent = '100% (0.6 TB)';
+        document.getElementById('slot-a-bar').className = 'h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500';
+
+        const badge = document.getElementById('raid-overall-badge');
+        badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs';
+        badge.textContent = 'ARRAY: HEALTHY (MIRRORED)';
+
+        document.getElementById('btn-raid-rebuild').disabled = true;
+        document.getElementById('btn-raid-fail').disabled = false;
+
+        msgEl.innerHTML = `✅ <strong class="text-emerald-300">Rebuild RAID 1 เสร็จสมบูรณ์ 100%:</strong> ไดรฟ์ M.2 Slot A ตัวใหม่ซิงค์ข้อมูล ${state.raidUsedGB} GB เหมือนกับ Slot B ทุกไบต์แล้ว`;
+        updateOledTexture();
+        logSecurityAudit('NVMe-RAID1: Array rebuild completed (100% synced). Redundancy restored.');
+      }, 900);
+    }
+
+
+    /* --------------------------------------------------------------------- */
+    /* 12. INTERACTIVE ROUTER CLI CONSOLE                                    */
+    /* --------------------------------------------------------------------- */
+    function appendCliOutput(htmlContent) {
+      const out = document.getElementById('cli-output');
+      const line = document.createElement('div');
+      line.innerHTML = htmlContent;
+      out.appendChild(line);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function handleCliSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('cli-input');
+      const cmd = input.value.trim();
+      if (!cmd) return;
+      input.value = '';
+      runCliCommand(cmd);
+    }
+
+    function runCliCommand(rawCmd) {
+      const cmd = rawCmd.toLowerCase().trim();
+      appendCliOutput(`<span class="text-emerald-400 font-bold">aura-guard@w7-pro:~#</span> <span class="text-white">${rawCmd}</span>`);
+
+      if (cmd === 'clear') {
+        document.getElementById('cli-output').innerHTML = '';
+        return;
+      }
+
+      if (cmd === 'help') {
+        appendCliOutput(`
+          <div class="p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-300 space-y-1">
+            <div class="text-cyan-400 font-bold">คำสั่งระบบ AURA-OS ที่รองรับ:</div>
+            <div>• <span class="text-amber-300">show status</span>      - แสดงสถานะฮาร์ดแวร์ CPU, อุณหภูมิ, WAN และ Kill-Switch</div>
+            <div>• <span class="text-amber-300">show wifi7 mlo</span>   - ตรวจสอบสถานะการรวมคลื่น Wi-Fi 7 Tri-Band MLO</div>
+            <div>• <span class="text-amber-300">show threat-ips</span>  - ดูสถิติการบล็อกภัยคุกคามของชิป Hardware IPS NPU</div>
+            <div>• <span class="text-amber-300">show nvme raid</span>   - ตรวจสอบสถานะ Dual M.2 NVMe RAID 1 NAS ภายใน</div>
+            <div>• <span class="text-amber-300">toggle killswitch</span>- สลับเปิด/ปิดวงจร Hardware VPN Kill-Switch</div>
+            <div>• <span class="text-amber-300">scan network</span>     - สแกนอุปกรณ์และแยกกลุ่ม Zero-Trust VLAN</div>
+            <div>• <span class="text-amber-300">clear</span>            - ล้างหน้าจอเทอร์มินัล</div>
+          </div>
+        `);
+      } else if (cmd === 'show status') {
+        const wanStatus = state.killSwitchEngaged
+          ? '<span class="text-rose-400 font-bold">SEVERED BY HARDWARE KILL-SWITCH</span>'
+          : '<span class="text-emerald-400 font-bold">UP (10Gbps SFP+ / 9.42 Gbps Active)</span>';
+        appendCliOutput(`
+          <div class="text-slate-200 space-y-0.5">
+            <div>Device Model : <span class="text-cyan-300">AURA-GUARD W7-PRO (Rev 4.2)</span></div>
+            <div>SoC / NPU    : Quad-Core ARM @ 2.2GHz (Load: 14%) | Crypto NPU (Load: 28%)</div>
+            <div>Thermals     : SoC 68°C | Heatsink 51°C | NVMe RAID 43°C (Passive 0dBA)</div>
+            <div>WAN Uplink   : ${wanStatus}</div>
+            <div>VPN Tunnel   : WireGuard WG0 [ChaCha20-Poly1305] -> ${state.killSwitchEngaged ? '<span class="text-rose-400">LOCKED</span>' : '<span class="text-emerald-400">CONNECTED</span>'}</div>
+          </div>
+        `);
+      } else if (cmd === 'show wifi7 mlo') {
+        appendCliOutput(`
+          <div class="text-slate-200 space-y-0.5">
+            <div class="text-cyan-300 font-semibold">[Wi-Fi 7 BE19000 Tri-Band MLO Interface]</div>
+            <div>• Band 6GHz (Ch 37 / 320MHz) : <span class="text-emerald-400">ACTIVE</span> — 4K-QAM (11,520 Mbps PHY)</div>
+            <div>• Band 5GHz (Ch 100 / 160MHz): <span class="text-emerald-400">ACTIVE</span> — 4K-QAM (5,760 Mbps PHY)</div>
+            <div>• Band 2.4GHz (IoT Isolated) : <span class="text-amber-300">VLAN-30</span> — WPA3-SAE (1,376 Mbps PHY)</div>
+            <div>• MLO Link Aggregation       : <span class="text-cyan-300">ENABLED (Latency: 1.8 ms)</span></div>
+          </div>
+        `);
+      } else if (cmd === 'show threat-ips') {
+        appendCliOutput(`
+          <div class="text-slate-200 space-y-0.5">
+            <div class="text-rose-400 font-semibold">[Hardware IPS/IDS NPU Inspection Summary - Last 24h]</div>
+            <div>• Packets Inspected : 1,482,910,440 packets (Zero-Copy Line Rate)</div>
+            <div>• DDoS / SYN Floods : <span class="text-rose-400">412 attacks dropped</span></div>
+            <div>• Malware / C2 Call : <span class="text-rose-400">19 connections blocked</span></div>
+            <div>• IoT Cross-VLAN    : <span class="text-amber-300">68 unauthorized probes isolated</span></div>
+          </div>
+        `);
+      } else if (cmd === 'show nvme raid') {
+        const slotA = state.raidSlotAFailed
+          ? '<span class="text-rose-400">FAILED (SMART Error)</span>'
+          : '<span class="text-emerald-400">ONLINE (2TB PCIe Gen4)</span>';
+        appendCliOutput(`
+          <div class="text-slate-200 space-y-0.5">
+            <div class="text-amber-300 font-semibold">[Internal Dual M.2 2280 NVMe RAID 1 Array]</div>
+            <div>• Array Mode  : RAID 1 (Hardware-Assisted Mirroring) | Cipher: AES-256-XTS</div>
+            <div>• M.2 Slot A  : ${slotA}</div>
+            <div>• M.2 Slot B  : <span class="text-emerald-400">ONLINE (2TB PCIe Gen4)</span></div>
+            <div>• Used Space  : ${state.raidUsedGB} GB / ${state.raidTotalGB} GB (Zero Data Loss Guaranteed)</div>
+          </div>
+        `);
+      } else if (cmd === 'toggle killswitch') {
+        toggleKillSwitch();
+        appendCliOutput(
+          state.killSwitchEngaged
+            ? '<span class="text-rose-400 font-bold">[!] Hardware VPN Kill-Switch ENGAGED: พอร์ต WAN ถูกตัดระดับฮาร์ดแวร์ทันที</span>'
+            : '<span class="text-emerald-400 font-bold">[+] Hardware VPN Kill-Switch RELEASED: เปิดการเชื่อมต่อผ่านอุโมงค์ VPN ตามปกติ</span>'
+        );
+      } else if (cmd === 'scan network') {
+        appendCliOutput(`
+          <div class="text-slate-200 space-y-0.5">
+            <div class="text-emerald-400">Scanning Zero-Trust VLAN Segments...</div>
+            <div>[VLAN-10 TRUSTED]  MacBook-Pro-M4 (Wi-Fi 7 MLO 6GHz+5GHz) — 192.168.10.12</div>
+            <div>[VLAN-10 TRUSTED]  Workstation-PC (2.5GbE LAN Port 1)     — 192.168.10.15</div>
+            <div>[VLAN-30 IOT-LOCK] Smart-CCTV-Cam01 (2.5GbE PoE+ Port 3) — 192.168.30.101 (WAN-Only)</div>
+            <div>[VLAN-30 IOT-LOCK] Smart-Home-Hub   (Wi-Fi 2.4GHz)        — 192.168.30.108 (Isolated)</div>
+          </div>
+        `);
+      } else {
+        appendCliOutput(`<span class="text-rose-400">Unknown command: '${rawCmd}'. พิมพ์ 'help' เพื่อดูรายการคำสั่งทั้งหมด</span>`);
+      }
+    }
+
+
+    /* --------------------------------------------------------------------- */
+    /* 13. BOOTSTRAP APPLICATION ON WINDOW LOAD                              */
+    /* --------------------------------------------------------------------- */
+    window.onload = function () {
+      renderComponentSelector();
+      selectComponent('antennas', false);
+      initThreeJS();
+    };
+  </script>
+</body>
+</html>
